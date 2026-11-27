@@ -32,8 +32,7 @@ export class DiagnosticoModalComponent {
   }
 
   agendarConsulta(): void {
-
-    alert('Redireccionando al canal de atención prioritaria de MindStep...');
     this.cerrar.emit();
+    document.getElementById('dashboard-section')?.scrollIntoView({ behavior: 'smooth' });
   }
 }

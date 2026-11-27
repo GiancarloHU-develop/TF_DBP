@@ -1,3 +1,4 @@
+import { EncabezadoInternoComponent } from '../../../shared/encabezado-interno/encabezado-interno.component';
 import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,7 @@ import { EspecialistaService } from './especialista.service';
 @Component({
   selector: 'app-registro-especialista',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, EncabezadoInternoComponent],
   providers: [EspecialistaService],
   templateUrl: './registro-especialista.component.html',
   styleUrls: ['./registro-especialista.component.css']
