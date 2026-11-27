@@ -1,171 +1,93 @@
-<div class="min-h-screen flex items-center justify-center px-4">
-  <div class="w-full max-w-md bg-slate-900 border border-slate-700/50 rounded-3xl p-8 shadow-2xl">
+<div class="card mx-auto w-full max-w-md p-8">
 
-    <div class="text-center mb-8">
-      <span class="inline-block bg-blue-600/20 border border-blue-500/30 text-blue-400
-                   text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-        {{ esRegistro ? 'Nueva cuenta' : 'Acceso al sistema' }}
-      </span>
-      <h1 class="text-3xl font-black text-white italic tracking-tight">
-        Mind<span class="text-blue-400">Step</span>
-      </h1>
-      <p class="text-slate-400 text-sm mt-2">
-        {{ esRegistro
-          ? 'Completa tu perfil para recibir tu diagnóstico'
-          : 'Ingresa tus credenciales para ver tu reporte' }}
-      </p>
-    </div>
-
-    <div *ngIf="errorMsg"
-         class="bg-red-500/10 border border-red-500/30 text-red-400 text-sm
-                rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
-      <span>⚠</span>
-      <span>{{ errorMsg }}</span>
-    </div>
-
-    <form (ngSubmit)="enviarFormulario()" class="space-y-4">
-
-      <div class="grid grid-cols-2 gap-3" *ngIf="esRegistro">
-        <div class="flex flex-col gap-1.5">
-          <label class="text-slate-400 text-xs font-semibold uppercase tracking-wider">
-            Nombre
-          </label>
-          <input type="text"
-                 [(ngModel)]="usuario.nombre"
-                 name="nombre"
-                 placeholder="Ej: Carlos"
-                 required
-                 class="bg-slate-800 border border-slate-600/50 text-white text-sm
-                        rounded-xl px-4 py-3 outline-none placeholder-slate-600
-                        focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30
-                        transition-all duration-200">
-        </div>
-        <div class="flex flex-col gap-1.5">
-          <label class="text-slate-400 text-xs font-semibold uppercase tracking-wider">
-            Apellido
-          </label>
-          <input type="text"
-                 [(ngModel)]="usuario.apellido"
-                 name="apellido"
-                 placeholder="Ej: López"
-                 required
-                 class="bg-slate-800 border border-slate-600/50 text-white text-sm
-                        rounded-xl px-4 py-3 outline-none placeholder-slate-600
-                        focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30
-                        transition-all duration-200">
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-1.5" *ngIf="esRegistro">
-        <label class="text-slate-400 text-xs font-semibold uppercase tracking-wider">
-          Teléfono
-        </label>
-        <input type="tel"
-               [(ngModel)]="usuario.telefono"
-               name="telefono"
-               placeholder="Ej: 987654321"
-               required
-               class="bg-slate-800 border border-slate-600/50 text-white text-sm
-                      rounded-xl px-4 py-3 outline-none placeholder-slate-600
-                      focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30
-                      transition-all duration-200">
-      </div>
-
-      <div class="flex flex-col gap-1.5">
-        <label class="text-slate-400 text-xs font-semibold uppercase tracking-wider">
-          Correo electrónico
-        </label>
-        <input type="email"
-               [(ngModel)]="usuario.email"
-               name="email"
-               placeholder="tu@usil.pe"
-               required
-               class="bg-slate-800 border border-slate-600/50 text-white text-sm
-                      rounded-xl px-4 py-3 outline-none placeholder-slate-600
-                      focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30
-                      transition-all duration-200">
-      </div>
-
-      <div class="flex flex-col gap-1.5">
-        <label class="text-slate-400 text-xs font-semibold uppercase tracking-wider">
-          Contraseña
-        </label>
-        <div class="relative">
-          <input [type]="verPassword ? 'text' : 'password'"
-                 [(ngModel)]="usuario.password"
-                 name="password"
-                 placeholder="Mínimo 8 caracteres"
-                 required
-                 class="w-full bg-slate-800 border border-slate-600/50 text-white text-sm
-                        rounded-xl px-4 py-3 pr-24 outline-none placeholder-slate-600
-                        focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30
-                        transition-all duration-200">
-          <button type="button"
-                  (click)="verPassword = !verPassword"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500
-                         hover:text-blue-400 text-xs font-bold uppercase tracking-wider
-                         transition-colors duration-200">
-            {{ verPassword ? 'Ocultar' : 'Mostrar' }}
-          </button>
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-1.5" *ngIf="esRegistro">
-        <label class="text-slate-400 text-xs font-semibold uppercase tracking-wider">
-          Confirmar contraseña
-        </label>
-        <div class="relative">
-          <input [type]="verConfirmar ? 'text' : 'password'"
-                 [(ngModel)]="usuario.confirmarPassword"
-                 name="confirmarPassword"
-                 placeholder="Repite tu contraseña"
-                 required
-                 class="w-full bg-slate-800 border border-slate-600/50 text-white text-sm
-                        rounded-xl px-4 py-3 pr-24 outline-none placeholder-slate-600
-                        focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30
-                        transition-all duration-200">
-          <button type="button"
-                  (click)="verConfirmar = !verConfirmar"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500
-                         hover:text-blue-400 text-xs font-bold uppercase tracking-wider
-                         transition-colors duration-200">
-            {{ verConfirmar ? 'Ocultar' : 'Mostrar' }}
-          </button>
-        </div>
-      </div>
-
-      <button type="submit"
-              [disabled]="cargando"
-              class="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-slate-700
-                     disabled:text-slate-500 text-white font-bold uppercase tracking-widest
-                     text-sm rounded-xl py-3.5 mt-2 transition-all duration-200
-                     shadow-lg shadow-blue-600/20 hover:shadow-blue-500/30">
-        <span *ngIf="!cargando">
-          {{ esRegistro ? 'Crear cuenta y ver diagnóstico →' : 'Ingresar al sistema →' }}
-        </span>
-        <span *ngIf="cargando" class="flex items-center justify-center gap-2">
-          <svg class="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-            <circle class="opacity-25" cx="12" cy="12" r="10"
-                    stroke="currentColor" stroke-width="4"/>
-            <path class="opacity-75" fill="currentColor"
-                  d="M4 12a8 8 0 018-8v8H4z"/>
-          </svg>
-          Procesando...
-        </span>
-      </button>
-
-    </form>
-
-    <div class="text-center mt-6 pt-6 border-t border-slate-700/50">
-      <p class="text-slate-500 text-sm">
-        {{ esRegistro ? '¿Ya tienes una cuenta activa?' : '¿Aún no te has registrado?' }}
-        <span (click)="esRegistro = !esRegistro; errorMsg = ''"
-              class="text-blue-400 hover:text-blue-300 font-semibold
-                     cursor-pointer ml-1 transition-colors duration-200">
-          {{ esRegistro ? 'Inicia sesión' : 'Regístrate ahora' }}
-        </span>
-      </p>
-    </div>
-
+  <div class="mb-7 text-center">
+    <span class="badge border-brand-200 bg-brand-50 text-brand-700">
+      {{ esRegistro ? 'Nueva cuenta' : 'Acceso al sistema' }}
+    </span>
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
+      Mind<span class="text-brand-600">shift</span>
+    </h1>
+    <p class="mt-2 text-sm text-slate-500">
+      {{ esRegistro
+        ? 'Completa tu perfil para recibir tu diagnóstico'
+        : 'Ingresa tus credenciales para ver tu reporte' }}
+    </p>
   </div>
+
+  <div *ngIf="errorMsg" role="alert"
+       class="mb-5 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+    <span>⚠</span>
+    <span>{{ errorMsg }}</span>
+  </div>
+
+  <form (ngSubmit)="enviarFormulario()" class="space-y-4">
+
+    <div class="grid grid-cols-2 gap-3" *ngIf="esRegistro">
+      <div>
+        <label class="label" for="reg-nombre">Nombre</label>
+        <input id="reg-nombre" type="text" [(ngModel)]="usuario.nombre" name="nombre" placeholder="Ej: Carlos" required class="input">
+      </div>
+      <div>
+        <label class="label" for="reg-apellido">Apellido</label>
+        <input id="reg-apellido" type="text" [(ngModel)]="usuario.apellido" name="apellido" placeholder="Ej: López" required class="input">
+      </div>
+    </div>
+
+    <div *ngIf="esRegistro">
+      <label class="label" for="reg-telefono">Teléfono</label>
+      <input id="reg-telefono" type="tel" [(ngModel)]="usuario.telefono" name="telefono" placeholder="Ej: 987654321" required class="input">
+    </div>
+
+    <div>
+      <label class="label" for="reg-email">Correo electrónico</label>
+      <input id="reg-email" type="email" [(ngModel)]="usuario.email" name="email" placeholder="tu@usil.pe" required class="input">
+    </div>
+
+    <div>
+      <label class="label" for="reg-password">Contraseña</label>
+      <div class="relative">
+        <input id="reg-password" [type]="verPassword ? 'text' : 'password'" [(ngModel)]="usuario.password" name="password"
+               placeholder="Mínimo 8 caracteres" required class="input !pr-24">
+        <button type="button" (click)="verPassword = !verPassword"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 transition hover:text-brand-600">
+          {{ verPassword ? 'Ocultar' : 'Mostrar' }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="esRegistro">
+      <label class="label" for="reg-confirmar">Confirmar contraseña</label>
+      <div class="relative">
+        <input id="reg-confirmar" [type]="verConfirmar ? 'text' : 'password'" [(ngModel)]="usuario.confirmarPassword" name="confirmarPassword"
+               placeholder="Repite tu contraseña" required class="input !pr-24">
+        <button type="button" (click)="verConfirmar = !verConfirmar"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 transition hover:text-brand-600">
+          {{ verConfirmar ? 'Ocultar' : 'Mostrar' }}
+        </button>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="cargando" class="btn-primary mt-2 w-full">
+      <span *ngIf="!cargando">
+        {{ esRegistro ? 'Crear cuenta y ver diagnóstico' : 'Ingresar al sistema' }}
+      </span>
+      <span *ngIf="cargando" class="flex items-center justify-center gap-2">
+        <svg class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
+        </svg>
+        Procesando...
+      </span>
+    </button>
+
+  </form>
+
+  <div class="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-500">
+    {{ esRegistro ? '¿Ya tienes una cuenta activa?' : '¿Aún no te has registrado?' }}
+    <button type="button" (click)="esRegistro = !esRegistro; errorMsg = ''"
+            class="ml-1 font-semibold text-brand-600 transition hover:text-brand-800">
+      {{ esRegistro ? 'Inicia sesión' : 'Regístrate ahora' }}
+    </button>
+  </div>
+
 </div>
