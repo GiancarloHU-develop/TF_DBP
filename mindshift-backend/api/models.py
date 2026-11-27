@@ -1,6 +1,5 @@
 from django.db import models
 
-
 class Escenario(models.Model):
     categoria = models.TextField()
     enunciado = models.TextField()
@@ -9,7 +8,6 @@ class Escenario(models.Model):
     def __str__(self):
         return f"{self.orden}. {self.categoria}"
 
-
 class Opciones(models.Model):
     idEscenario = models.ForeignKey(Escenario, on_delete=models.CASCADE, related_name='opciones')
     contenido = models.TextField()
@@ -17,7 +15,6 @@ class Opciones(models.Model):
 
     def __str__(self):
         return f"{self.contenido} ({self.valor_puntos} pts)"
-
 
 class Usuario(models.Model):
     nombreUsuario = models.TextField()
@@ -30,7 +27,6 @@ class Usuario(models.Model):
 
     def __str__(self):
         return f"{self.nombreUsuario} {self.apellidoUsuario}"
-
 
 class Profesional(models.Model):
     nombreProfesional = models.TextField()
@@ -48,7 +44,6 @@ class Profesional(models.Model):
 
     def __str__(self):
         return f"Dr(a). {self.nombreProfesional} {self.apellidoProfesional}"
-
 
 class Reserva(models.Model):
     idUsuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)

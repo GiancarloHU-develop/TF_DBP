@@ -3,7 +3,6 @@ from rest_framework.test import APIClient
 from .credenciales import esta_cifrada
 from .models import Usuario
 
-
 class AutenticacionTests(TestCase):
     def setUp(self):
         self.client = APIClient()

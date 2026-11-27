@@ -1,6 +1,5 @@
 from django.contrib.auth.hashers import check_password, identify_hasher, make_password
 
-
 def esta_cifrada(valor):
     try:
         identify_hasher(valor)
@@ -8,10 +7,8 @@ def esta_cifrada(valor):
     except (ValueError, TypeError):
         return False
 
-
 def cifrar(clave):
     return make_password(clave)
-
 
 def verificar(instancia, campo, clave_ingresada):
     guardada = getattr(instancia, campo)

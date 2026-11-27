@@ -10,14 +10,12 @@ from .credenciales import verificar
 
 CREDENCIALES_INVALIDAS = {"error": "Credenciales inválidas"}
 
-
 def calcular_nivel(puntaje):
     if puntaje >= 18:
         return "CRITICO"
     if puntaje >= 10:
         return "MODERADO"
     return "BAJO"
-
 
 class UsuarioViewSet(viewsets.ModelViewSet):
     queryset = Usuario.objects.all()
@@ -75,16 +73,13 @@ class UsuarioViewSet(viewsets.ModelViewSet):
             "nivel_riesgo": usuario.nivel_riesgo
         }, status=status.HTTP_200_OK)
 
-
 class EscenarioViewSet(viewsets.ModelViewSet):
     queryset = Escenario.objects.all().order_by('orden')
     serializer_class = EscenarioSerializer
 
-
 class OpcionesViewSet(viewsets.ModelViewSet):
     queryset = Opciones.objects.all()
     serializer_class = OpcionesSerializer
-
 
 class ProfesionalViewSet(viewsets.ModelViewSet):
     queryset = Profesional.objects.all()
@@ -119,7 +114,6 @@ class ProfesionalViewSet(viewsets.ModelViewSet):
             "enlace_agenda": p.enlace_agenda or '',
             "generoProfesional": p.generoProfesional or ''
         }, status=status.HTTP_200_OK)
-
 
 class ReservaViewSet(viewsets.ModelViewSet):
     serializer_class = ReservaSerializer

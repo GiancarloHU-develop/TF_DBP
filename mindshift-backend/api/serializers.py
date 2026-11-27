@@ -2,12 +2,10 @@ from rest_framework import serializers
 from .models import Escenario, Opciones, Usuario, Profesional, Reserva
 from .credenciales import cifrar
 
-
 class OpcionesSerializer(serializers.ModelSerializer):
     class Meta:
         model = Opciones
         fields = ['id', 'idEscenario', 'contenido', 'valor_puntos']
-
 
 class EscenarioSerializer(serializers.ModelSerializer):
     opciones = OpcionesSerializer(many=True, read_only=True)
@@ -15,7 +13,6 @@ class EscenarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Escenario
         fields = ['id', 'categoria', 'enunciado', 'orden', 'opciones']
-
 
 class UsuarioSerializer(serializers.ModelSerializer):
     class Meta:
@@ -38,7 +35,6 @@ class UsuarioSerializer(serializers.ModelSerializer):
             validated_data.pop('clave', None)
         return super().update(instance, validated_data)
 
-
 class ProfesionalSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profesional
@@ -60,7 +56,6 @@ class ProfesionalSerializer(serializers.ModelSerializer):
         else:
             validated_data.pop('clave', None)
         return super().update(instance, validated_data)
-
 
 class ReservaSerializer(serializers.ModelSerializer):
     alumno_nombre = serializers.SerializerMethodField()
