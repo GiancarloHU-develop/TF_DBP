@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UserProfileComponent } from './user-profile.component';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -23,7 +24,8 @@ describe('UserProfileComponent', () => {
 
     await TestBed.configureTestingModule({
 
-      imports: [UserProfileComponent, RouterTestingModule]
+      imports: [UserProfileComponent, RouterTestingModule],
+      providers: [provideHttpClient()]
     })
     .compileComponents();
 
