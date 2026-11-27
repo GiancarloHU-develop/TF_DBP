@@ -122,7 +122,7 @@
             @for (intento of usuarioLogueado()?.historial; track intento.id; let idx = $index) {
               <tr class="transition hover:bg-brand-50/40">
                 <td (click)="abrirTest(intento)" class="cursor-pointer p-4 font-semibold text-brand-700">#00{{ idx + 1 }}</td>
-                <td (click)="abrirTest(intento)" class="cursor-pointer p-4 font-medium text-slate-900">{{ intento.fecha_evaluacion || 'Sincronizada' }}</td>
+                <td (click)="abrirTest(intento)" class="cursor-pointer p-4 font-medium text-slate-900">{{ intento.fecha_evaluacion ? (intento.fecha_evaluacion | date:'dd/MM/yyyy') : 'Sincronizada' }}</td>
                 <td (click)="abrirTest(intento)" class="cursor-pointer p-4">{{ intento.puntuacion_total }} pts</td>
                 <td (click)="abrirTest(intento)" class="cursor-pointer p-4 text-center">
                   <span [ngClass]="{
@@ -140,15 +140,7 @@
               </tr>
             } @empty {
               <tr>
-                <td class="p-4 font-semibold text-brand-700">#001</td>
-                <td class="p-4 font-medium text-slate-900">Reciente</td>
-                <td class="p-4">{{ usuarioLogueado()?.puntaje || 0 }} pts</td>
-                <td class="p-4 text-center">
-                  <span class="badge border-brand-200 bg-brand-50 text-brand-700">{{ usuarioLogueado()?.nivelCargaMental || 'Sin evaluar' }}</span>
-                </td>
-                <td class="p-4 text-right">
-                  <button type="button" (click)="abrirTest(null)" class="btn-pill border border-slate-200 !px-4 !py-1.5 text-xs text-slate-600 hover:border-brand-300 hover:text-brand-700">Ver más</button>
-                </td>
+                <td colspan="5" class="p-6 text-center text-sm text-slate-400">Aún no tienes evaluaciones registradas.</td>
               </tr>
             }
           </tbody>

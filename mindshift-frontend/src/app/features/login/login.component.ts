@@ -78,8 +78,8 @@ export class LoginComponent {
             apellido:         res.apellido  ?? '',
             correo:           res.correo    ?? id,
             nivelCargaMental: res.nivel_riesgo,
-            puntaje:          0,
-            historial:        []
+            puntaje:          res.historial?.length ? res.historial[res.historial.length - 1].puntuacion_total : 0,
+            historial:        res.historial ?? []
           }));
         }
 

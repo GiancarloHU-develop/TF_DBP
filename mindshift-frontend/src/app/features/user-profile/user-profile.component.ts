@@ -1,5 +1,4 @@
 import { EncabezadoInternoComponent } from '../../shared/encabezado-interno/encabezado-interno.component';
-import { environment } from '../../../environments/environment';
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,6 +8,7 @@ import { PerfilUsuario } from '../../core/models/perfil-usuario.models';
 import { TestComponent } from './test/test.component';
 import { ConsultaComponent } from './components/consulta.component';
 import { ReservaService } from '../../core/services/reserva.service';
+import { CuestionarioService } from '../../core/services/cuestionario.service';
 
 @Component({
   selector: 'app-user-profile',
@@ -21,6 +21,7 @@ export class UserProfileComponent implements OnInit {
   private router = inject(Router);
   private http   = inject(HttpClient);
   private reservaService = inject(ReservaService);
+  private cuestionarioService = inject(CuestionarioService);
 
   misReservas = signal<any[]>([]);
   usuarioLogueado  = signal<PerfilUsuario | null>(null);
@@ -35,9 +36,33 @@ export class UserProfileComponent implements OnInit {
   formTelefono = '';
 
 ngOnInit() {
-  this.cargarDatosUsuario();
-  this.cargarMisReservas();
-}
+    this.cargarDatosUsuario();
+    this.cargarMisReservas();
+    this.sincronizarHistorial();
+  }
+
+  sincronizarHistorial() {
+    const usuario = this.usuarioLogueado();
+    if (!usuario?.id) return;
+    this.cuestionarioService.obtenerHistorial(usuario.id).subscribe({
+      next: (historial) => this.guardarHistorialLocal(historial),
+      error: (err) => console.error('Error cargando el historial:', err)
+    });
+  }
+
+  private guardarHistorialLocal(historial: any[]) {
+    const usuario = this.usuarioLogueado();
+    if (!usuario) return;
+    const ultimo = historial[historial.length - 1];
+    const actualizado = {
+      ...usuario,
+      historial,
+      nivelCargaMental: ultimo?.nivel_carga_calculado ?? '',
+      puntaje: ultimo?.puntuacion_total ?? 0
+    };
+    localStorage.setItem('usuario_mindstep', JSON.stringify(actualizado));
+    this.usuarioLogueado.set(actualizado);
+  }
 
   cargarMisReservas() {
     const sesionStr = localStorage.getItem('session_active');
@@ -91,15 +116,13 @@ cerrarCita() {
 
   eliminarIntentoTest(idTest: number | string, indice: number) {
     if (!idTest || !confirm('¿Eliminar este diagnóstico?')) return;
-    this.http.delete(`${environment.apiUrl}/historial-tests/${idTest}/`).subscribe({
+    this.cuestionarioService.eliminarIntento(Number(idTest)).subscribe({
       next: () => {
-        const usuarioActual = this.usuarioLogueado();
-        if (usuarioActual?.historial) {
-          usuarioActual.historial.splice(indice, 1);
-          localStorage.setItem('usuario_mindstep', JSON.stringify(usuarioActual));
-          this.usuarioLogueado.set({ ...usuarioActual });
-        }
-      }
+        const historial = [...(this.usuarioLogueado()?.historial ?? [])];
+        historial.splice(indice, 1);
+        this.guardarHistorialLocal(historial);
+      },
+      error: () => alert('No se pudo eliminar la evaluación. Inténtalo nuevamente.')
     });
   }
 

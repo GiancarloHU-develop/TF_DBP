@@ -42,7 +42,7 @@
 
         <div class="flex items-center justify-between rounded-xl bg-slate-50 p-3">
           <span class="text-slate-500">Fecha</span>
-          <span class="font-semibold text-slate-700">{{ testData?.fecha_evaluacion || 'Reciente' }}</span>
+          <span class="font-semibold text-slate-700">{{ testData?.fecha_evaluacion ? (testData?.fecha_evaluacion | date:'dd/MM/yyyy') : 'Reciente' }}</span>
         </div>
       </div>
 

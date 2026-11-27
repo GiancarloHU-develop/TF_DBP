@@ -13,11 +13,18 @@ export class CuestionarioService {
     return this.http.get<any[]>(`${this.apiUrl}/escenarios/`);
   }
 
-  enviarResultado(resultado: { puntaje: number }): Observable<any> {
-    return this.http.post(`${this.apiUrl}/usuarios/guardar-resultado/`, resultado);
+  registrarIntento(idUsuario: number, puntuacionTotal: number): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/historial-tests/`, {
+      idUsuario,
+      puntuacion_total: puntuacionTotal
+    });
   }
 
-  actualizarRiesgoUsuario(id: any, payload: { nombreUsuario: any; apellidoUsuario: any; telefonoUsuario: any; correoUsuario: any; nivel_riesgo: string }) {
-    return this.http.put<any>(`${this.apiUrl}/usuarios/${id}/`, payload);
+  obtenerHistorial(idUsuario: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/historial-tests/?idUsuario=${idUsuario}`);
+  }
+
+  eliminarIntento(idIntento: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/historial-tests/${idIntento}/`);
   }
 }

@@ -63,11 +63,10 @@ export class CuestionarioComponent implements OnInit {
 
       if (usuario?.historial && usuario.historial.length > 0) {
         const ultimoTest = usuario.historial[usuario.historial.length - 1];
-        const fechaUltimoTest = ultimoTest.fecha_evaluacion;
+        const fechaUltimoTest = new Date(ultimoTest.fecha_evaluacion);
+        const hoy = new Date();
 
-        const hoy = new Date().toLocaleDateString('es-PE');
-
-        if (fechaUltimoTest === hoy) {
+        if (fechaUltimoTest.toDateString() === hoy.toDateString()) {
           this.testBloqueadoHoy = true;
           this.paso = 'resultados';
         }
@@ -116,67 +115,41 @@ export class CuestionarioComponent implements OnInit {
   }
 
 guardarResultadoAlumnoLogueado() {
-  this.cargando = true;
+    this.cargando = true;
 
-  const uData = localStorage.getItem('usuario_mindstep');
-  if (!uData) {
-    this.cargando = false;
-    alert('No se encontraron datos del usuario activo.');
-    return;
+    const uData = localStorage.getItem('usuario_mindstep');
+    if (!uData) {
+      this.cargando = false;
+      alert('No se encontraron datos del usuario activo.');
+      return;
+    }
+
+    const usuario = JSON.parse(uData);
+
+    this.api.registrarIntento(usuario.id, this.state.puntajeTotal).subscribe({
+      next: (intento) => {
+        usuario.nivelCargaMental = intento.nivel_carga_calculado;
+        usuario.puntaje = intento.puntuacion_total;
+        usuario.historial = [...(usuario.historial || []), intento];
+        localStorage.setItem('usuario_mindstep', JSON.stringify(usuario));
+        this.cargando = false;
+        this.testBloqueadoHoy = true;
+        this.paso = 'resultados';
+        this.usuarioRegistrado.emit(usuario);
+      },
+      error: (err) => {
+        this.cargando = false;
+        console.error('Error al guardar la evaluación:', err);
+        alert('No pudimos guardar tu evaluación. Verifica que el servidor esté activo e inténtalo nuevamente.');
+        this.paso = 'seleccion';
+        this.ramaSeleccionada = null;
+        this.state.puntajeTotal = 0;
+        this.state.indiceActual = 0;
+      }
+    });
   }
 
-  const usuario = JSON.parse(uData);
-  const hoyString = new Date().toLocaleDateString('es-PE');
-
-  let nuevoRiesgo = 'BAJO';
-  if (this.state.puntajeTotal >= 31) nuevoRiesgo = 'CRITICO';
-  else if (this.state.puntajeTotal >= 16) nuevoRiesgo = 'MODERADO';
-
-  usuario.nivelCargaMental = nuevoRiesgo;
-  usuario.puntaje = this.state.puntajeTotal;
-
-  if (!usuario.historial) usuario.historial = [];
-  usuario.historial.push({
-    id: usuario.historial.length + 1,
-    puntuacion_total: this.state.puntajeTotal,
-    nivel_carga_calculado: nuevoRiesgo,
-    fecha_evaluacion: hoyString
-  });
-
-  const payloadBackend = {
-    nombreUsuario: usuario.nombres || 'Usuario',
-    apellidoUsuario: usuario.apellido || 'MindStep',
-    telefonoUsuario: usuario.telefono || '986575756',
-    correoUsuario: usuario.correo || 'estudiante@usil.pe',
-    clave: usuario.clave || 'ClaveSegura123!',
-    nivel_riesgo: nuevoRiesgo,
-    generoUsuario: usuario.generoUsuario || 'No especificado'
-  };
-
-  this.api.actualizarRiesgoUsuario(usuario.id, payloadBackend).subscribe({
-    next: () => {
-      localStorage.setItem('usuario_mindstep', JSON.stringify(usuario));
-      this.cargando = false;
-      this.testBloqueadoHoy = true;
-      this.paso = 'resultados';
-      alert(`¡Evaluación guardada con éxito en tu cuenta! Carga detectada: ${nuevoRiesgo} 📊`);
-    },
-    error: (err) => {
-      this.cargando = false;
-      console.error('Error detallado de Django:', err);
-
-      localStorage.setItem('usuario_mindstep', JSON.stringify(usuario));
-      this.testBloqueadoHoy = true;
-      this.paso = 'resultados';
-
-      alert('Se calculó tu puntaje localmente, pero verifica que tu servidor Django esté encendido y con las migraciones al día.');
-    }
-  });
-}
-
   onRegistroFinalizado(datosUsuarioBackend: any) {
-    const hoyString = new Date().toLocaleDateString('es-PE');
-
     const usuarioMindstep = {
       id:               datosUsuarioBackend.id,
       nombres:          datosUsuarioBackend.nombres,
@@ -184,14 +157,7 @@ guardarResultadoAlumnoLogueado() {
       correo:           datosUsuarioBackend.correo,
       nivelCargaMental: datosUsuarioBackend.nivel_riesgo,
       puntaje:          datosUsuarioBackend.puntaje,
-      historial: [
-        {
-          id:                    1,
-          puntuacion_total:      datosUsuarioBackend.puntaje,
-          nivel_carga_calculado: datosUsuarioBackend.nivel_riesgo,
-          fecha_evaluacion:      hoyString
-        }
-      ]
+      historial:        datosUsuarioBackend.historial ?? []
     };
 
     localStorage.setItem('session_active', JSON.stringify({
