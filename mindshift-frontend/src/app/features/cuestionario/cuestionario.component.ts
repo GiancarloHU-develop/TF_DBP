@@ -1,5 +1,6 @@
 import { Component, OnInit, Output, EventEmitter, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { CuestionarioService } from '../../core/services/cuestionario.service';
 import { TestStateService } from '../../core/services/test-state.service';
 import { PreguntaItemComponent } from './pregunta-item/pregunta-item.component';
@@ -11,6 +12,7 @@ import { DiagnosticoModalComponent } from '../home/components/diganostico-modal.
   standalone: true,
   imports: [
     CommonModule,
+    RouterModule,
     PreguntaItemComponent,
     FormularioRegistroComponent,
     DiagnosticoModalComponent

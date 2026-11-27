@@ -1,26 +1,26 @@
-<div *ngIf="pregunta" class="flex flex-col gap-6">
+<div *ngIf="pregunta" class="flex animate-fade-up flex-col gap-5">
 
-  <div class="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-6">
-    <p class="text-white font-bold text-base md:text-lg leading-relaxed">
+  <div class="card p-6 md:p-8">
+    <p class="text-lg font-bold leading-relaxed text-slate-900 md:text-xl">
       {{ pregunta.enunciado }}
     </p>
   </div>
 
   <div class="flex flex-col gap-3">
     <button
+      type="button"
       *ngFor="let op of pregunta.opciones"
       (click)="enviarRespuesta(op.valor_puntos)"
       [class]="opcionSeleccionada === op.valor_puntos
-        ? 'bg-blue-600 border-blue-500 text-white scale-[0.98]'
-        : 'bg-slate-800/60 border-slate-600/40 text-slate-300 hover:bg-slate-700/60 hover:border-blue-500/50 hover:text-white'"
-      class="w-full flex items-center gap-4 border rounded-xl px-5 py-4
-             text-left text-sm font-semibold transition-all duration-150
-             cursor-pointer group">
+        ? 'border-brand-500 bg-brand-50 text-brand-800 ring-4 ring-brand-100'
+        : 'border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:bg-brand-50/50'"
+      class="group flex w-full items-center gap-4 rounded-2xl border px-5 py-4 text-left text-sm font-semibold shadow-sm transition duration-150 active:scale-[0.99]">
 
       <span [class]="opcionSeleccionada === op.valor_puntos
-              ? 'bg-white/20 border-white/40'
-              : 'bg-slate-700 border-slate-500 group-hover:border-blue-400'"
-            class="w-5 h-5 rounded-full border-2 shrink-0 transition-all duration-150">
+              ? 'border-brand-600 bg-brand-600'
+              : 'border-slate-300 group-hover:border-brand-400'"
+            class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition">
+        <span *ngIf="opcionSeleccionada === op.valor_puntos" class="h-2 w-2 rounded-full bg-white"></span>
       </span>
 
       {{ op.contenido }}
