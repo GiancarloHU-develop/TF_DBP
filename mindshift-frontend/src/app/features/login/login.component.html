@@ -1,137 +1,89 @@
-<div class="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm
-            flex items-center justify-center p-4">
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm animate-fade-in"
+     (click)="cerrarModal()">
 
-  <div class="bg-white border border-slate-200 rounded-3xl max-w-sm w-full p-6
-              shadow-xl relative space-y-5 animate-in fade-in zoom-in-95
-              duration-200 text-left">
+  <div class="card relative w-full max-w-md animate-fade-up space-y-6 p-8 text-left shadow-2xl"
+       (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="login-titulo">
 
-    <button (click)="cerrarModal()" type="button"
-            class="absolute top-4 right-4 w-7 h-7 bg-slate-50 border border-slate-200
-                   text-slate-400 font-black rounded-lg flex items-center justify-center
-                   text-xs hover:bg-slate-100 hover:text-slate-600 transition-all
-                   select-none cursor-pointer">
-      ✕
+    <button (click)="cerrarModal()" type="button" aria-label="Cerrar"
+            class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
 
-    <div class="text-center space-y-1 pt-2">
-      <span class="text-[9px] font-bold text-blue-700 uppercase tracking-widest block">
-        Portal de Acceso
-      </span>
-      <h3 class="text-xl font-black text-slate-900 uppercase italic leading-none">
-        Iniciar Sesión
-      </h3>
+    <div class="space-y-1.5 pt-2 text-center">
+      <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-lg font-extrabold text-white shadow-lift">M</span>
+      <h3 id="login-titulo" class="pt-3 text-2xl font-extrabold tracking-tight text-slate-900">Bienvenido de vuelta</h3>
+      <p class="text-sm text-slate-500">Ingresa para continuar en Mindshift.</p>
     </div>
 
-    <div class="grid grid-cols-2 p-1 bg-slate-100 border border-slate-200/60
-                rounded-xl text-center">
+    <div class="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 text-center">
       <button type="button" (click)="cambiarRol('usuario')"
               [class]="rolSeleccionado() === 'usuario'
-                ? 'bg-white text-blue-700 font-bold shadow-sm'
-                : 'text-slate-500 font-medium hover:text-slate-700'"
-              class="py-1.5 rounded-lg text-[10px] uppercase tracking-wider
-                     transition-all select-none cursor-pointer">
-        👨 Usuario
+                ? 'bg-white text-brand-700 shadow-sm'
+                : 'text-slate-500 hover:text-slate-700'"
+              class="rounded-lg py-2 text-sm font-semibold transition">
+        Estudiante
       </button>
       <button type="button" (click)="cambiarRol('especialista')"
               [class]="rolSeleccionado() === 'especialista'
-                ? 'bg-white text-blue-700 font-bold shadow-sm'
-                : 'text-slate-500 font-medium hover:text-slate-700'"
-              class="py-1.5 rounded-lg text-[10px] uppercase tracking-wider
-                     transition-all select-none cursor-pointer">
-        🩺 Especialista
+                ? 'bg-white text-brand-700 shadow-sm'
+                : 'text-slate-500 hover:text-slate-700'"
+              class="rounded-lg py-2 text-sm font-semibold transition">
+        Especialista
       </button>
     </div>
 
     @if (errorMensaje()) {
-      <div class="p-3 bg-red-50 text-red-600 border border-red-200 rounded-xl
-                  text-[10px] font-bold tracking-wide leading-tight flex gap-2">
-        <span>⚠</span>
+      <div class="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700" role="alert">
+        <svg class="mt-0.5 h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
         <span>{{ errorMensaje() }}</span>
       </div>
     }
 
     <form (ngSubmit)="procesarLogin()" class="space-y-4">
 
-      <div class="space-y-1">
-        <label class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
-          {{ rolSeleccionado() === 'usuario'
-             ? 'Correo Electrónico *'
-             : 'Correo del Especialista *' }}
-        </label>
-        <input type="text"
-               [(ngModel)]="credenciales.identificador"
-               name="identificador"
-               required
-               [placeholder]="rolSeleccionado() === 'usuario'
-                 ? 'tu-correo@usil.pe'
-                 : 'especialista@usil.pe'"
-               class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200
-                      rounded-xl text-xs font-medium text-slate-800
-                      focus:outline-none focus:border-blue-700 focus:bg-white
-                      transition-all placeholder-slate-400">
+      <div>
+        <label class="label" for="identificador">Correo electrónico</label>
+        <input id="identificador" type="email" autocomplete="username"
+               [(ngModel)]="credenciales.identificador" name="identificador" required
+               [placeholder]="rolSeleccionado() === 'usuario' ? 'tu-correo@usil.pe' : 'especialista@usil.pe'"
+               class="input">
       </div>
 
-      <div class="space-y-1">
-        <div class="flex justify-between items-center">
-          <label class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
-            Contraseña *
-          </label>
-          <span class="text-[9px] font-bold text-slate-400 hover:text-blue-700
-                       transition-colors cursor-pointer select-none">
-            ¿La olvidaste?
-          </span>
-        </div>
-        <input type="password"
-               [(ngModel)]="credenciales.password"
-               name="password"
-               required
+      <div>
+        <label class="label" for="password">Contraseña</label>
+        <input id="password" type="password" autocomplete="current-password"
+               [(ngModel)]="credenciales.password" name="password" required
                placeholder="••••••••"
-               class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200
-                      rounded-xl text-xs font-medium text-slate-800
-                      focus:outline-none focus:border-blue-700 focus:bg-white
-                      transition-all">
+               class="input">
       </div>
 
       <button type="submit"
               [disabled]="cargando() || !credenciales.identificador.trim() || credenciales.password.trim().length < 4"
-              class="w-full py-3 bg-blue-700 hover:bg-blue-800 text-white font-bold
-                     rounded-xl text-xs uppercase tracking-wider transition-all
-                     shadow-sm disabled:opacity-40 disabled:cursor-not-allowed
-                     cursor-pointer flex items-center justify-center gap-2">
-
+              class="btn-primary w-full">
         @if (cargando()) {
-          <svg class="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none">
-            <circle class="opacity-25" cx="12" cy="12" r="10"
-                    stroke="currentColor" stroke-width="4"/>
-            <path class="opacity-75" fill="currentColor"
-                  d="M4 12a8 8 0 018-8v8H4z"/>
+          <svg class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
           </svg>
           Verificando...
         } @else {
-          Acceder al Panel →
+          Iniciar sesión
         }
-
       </button>
 
-      <div class="text-center pt-2 border-t border-slate-100">
+      <div class="border-t border-slate-100 pt-4 text-center text-sm text-slate-500">
         @if (rolSeleccionado() === 'especialista') {
-          <p class="text-[10px] text-slate-400 font-medium">
-            ¿Eres un nuevo profesional de salud?
-            <a routerLink="/registro-especialista"
-               (click)="cerrarModal()"
-               class="text-blue-700 font-bold hover:underline block mt-0.5 cursor-pointer">
-              Únete a la Red MindStep →
-            </a>
-          </p>
+          ¿Eres un profesional de salud?
+          <a routerLink="/registro-especialista" (click)="cerrarModal()"
+             class="mt-0.5 block font-semibold text-brand-600 hover:text-brand-800">
+            Únete a la red Mindshift
+          </a>
         } @else {
-          <p class="text-[10px] text-slate-400 font-medium">
-            ¿No tienes perfil de estudiante?
-            <a (click)="cerrarModal()"
-               onclick="document.getElementById('test-section').scrollIntoView({behavior:'smooth'})"
-               class="text-blue-700 font-bold hover:underline block mt-0.5 cursor-pointer">
-              Resuelve la Evaluación Inicial →
-            </a>
-          </p>
+          ¿Aún no tienes cuenta?
+          <a href="#test-section" (click)="cerrarModal()"
+             class="mt-0.5 block font-semibold text-brand-600 hover:text-brand-800">
+            Resuelve la evaluación inicial
+          </a>
         }
       </div>
 
