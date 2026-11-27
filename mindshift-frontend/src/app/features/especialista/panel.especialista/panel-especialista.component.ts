@@ -102,7 +102,7 @@ finalizarVinculacion() {
       descripcion_trayectoria: this.formTrayectoria,
       avatar_icono: this.formAvatar
     };
-    this.http.put(`${environment.apiUrl}/profesionales/${this.medico().id}/`, payload).subscribe({
+    this.http.patch(`${environment.apiUrl}/profesionales/${this.medico().id}/`, payload).subscribe({
       next: (res: any) => {
         const sesionActualizada = { ...this.medico(), ...res };
         localStorage.setItem('session_active', JSON.stringify(sesionActualizada));
@@ -113,11 +113,24 @@ finalizarVinculacion() {
   }
 
   publicarArticulo() {
+    const titulo = this.nuevoTitulo.trim();
+    const contenido = this.nuevoContenido.trim();
+    if (!titulo || !contenido) {
+      alert('Completa el título y el contenido antes de publicar.');
+      return;
+    }
     this.http.post(`${environment.apiUrl}/publicaciones/`, {
       idProfesional: this.medico().id,
-      titulo: this.nuevoTitulo,
-      contenido: this.nuevoContenido
-    }).subscribe({ next: () => alert('Publicado!') });
+      titulo,
+      contenido
+    }).subscribe({
+      next: () => {
+        this.nuevoTitulo = '';
+        this.nuevoContenido = '';
+        alert('Publicación creada.');
+      },
+      error: () => alert('No se pudo publicar. Inténtalo nuevamente.')
+    });
   }
 
   alCambiarFotoPerfil(event: any) {

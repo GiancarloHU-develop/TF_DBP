@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Escenario, Opciones, Usuario, Profesional, Reserva
+from .models import Escenario, Opciones, Usuario, Profesional, Reserva, Publicacion
 from .credenciales import cifrar
 
 class OpcionesSerializer(serializers.ModelSerializer):
@@ -35,13 +35,23 @@ class UsuarioSerializer(serializers.ModelSerializer):
             validated_data.pop('clave', None)
         return super().update(instance, validated_data)
 
+class PublicacionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Publicacion
+        fields = ['id', 'idProfesional', 'titulo', 'categoria', 'contenido', 'fecha_publicacion']
+        read_only_fields = ['fecha_publicacion']
+
+
 class ProfesionalSerializer(serializers.ModelSerializer):
+    publicaciones = PublicacionSerializer(many=True, read_only=True)
+
     class Meta:
         model = Profesional
         fields = [
             'id', 'nombreProfesional', 'apellidoProfesional', 'telefonoProfesional',
             'correoProfesional', 'clave', 'especialidad', 'validacion', 'universidad',
-            'avatar_icono', 'descripcion_trayectoria', 'enlace_agenda', 'generoProfesional'
+            'avatar_icono', 'descripcion_trayectoria', 'enlace_agenda', 'generoProfesional',
+            'publicaciones'
         ]
         extra_kwargs = {'clave': {'write_only': True, 'required': False}}
 

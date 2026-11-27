@@ -45,6 +45,20 @@ class Profesional(models.Model):
     def __str__(self):
         return f"Dr(a). {self.nombreProfesional} {self.apellidoProfesional}"
 
+class Publicacion(models.Model):
+    idProfesional = models.ForeignKey(Profesional, on_delete=models.CASCADE, related_name='publicaciones')
+    titulo = models.TextField()
+    categoria = models.TextField(default='General')
+    contenido = models.TextField()
+    fecha_publicacion = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-fecha_publicacion']
+
+    def __str__(self):
+        return self.titulo
+
+
 class Reserva(models.Model):
     idUsuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)
     idProfesional = models.ForeignKey(Profesional, on_delete=models.CASCADE)

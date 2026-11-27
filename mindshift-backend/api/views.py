@@ -1,10 +1,10 @@
 from rest_framework import viewsets, status
 from rest_framework.response import Response
 from rest_framework.decorators import action
-from .models import Usuario, Escenario, Opciones, Profesional, Reserva
+from .models import Usuario, Escenario, Opciones, Profesional, Reserva, Publicacion
 from .serializers import (
     UsuarioSerializer, EscenarioSerializer, OpcionesSerializer,
-    ProfesionalSerializer, ReservaSerializer
+    ProfesionalSerializer, ReservaSerializer, PublicacionSerializer
 )
 from .credenciales import verificar
 
@@ -136,3 +136,14 @@ class ReservaViewSet(viewsets.ModelViewSet):
         prof_id = request.query_params.get('idProfesional')
         reservas = Reserva.objects.filter(idProfesional=prof_id).order_by('-fecha')
         return Response(self.get_serializer(reservas, many=True).data)
+
+
+class PublicacionViewSet(viewsets.ModelViewSet):
+    serializer_class = PublicacionSerializer
+
+    def get_queryset(self):
+        queryset = Publicacion.objects.all()
+        profesional_id = self.request.query_params.get('idProfesional')
+        if profesional_id:
+            queryset = queryset.filter(idProfesional=profesional_id)
+        return queryset
