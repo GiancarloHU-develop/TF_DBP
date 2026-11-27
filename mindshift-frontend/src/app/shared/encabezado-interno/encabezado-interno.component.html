@@ -1,0 +1,20 @@
+<header class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 text-white">
+  <div class="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_15%_20%,#5b8ef0_0,transparent_45%),radial-gradient(circle_at_90%_80%,#8eb4ff_0,transparent_40%)]"></div>
+  <div class="relative mx-auto max-w-7xl px-6 pb-20 pt-6">
+    <div class="flex items-center justify-between">
+      <a routerLink="/" class="flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-700">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </span>
+        <span class="text-lg font-bold">Mindshift</span>
+      </a>
+      <a routerLink="/" class="btn-pill border border-white/40 text-white hover:bg-white hover:text-brand-800">Volver al inicio</a>
+    </div>
+    <div class="mt-10 space-y-2">
+      <h1 class="text-3xl font-semibold md:text-4xl">{{ titulo }}</h1>
+      @if (subtitulo) {
+        <p class="max-w-2xl text-sm text-brand-100">{{ subtitulo }}</p>
+      }
+    </div>
+  </div>
+</header>

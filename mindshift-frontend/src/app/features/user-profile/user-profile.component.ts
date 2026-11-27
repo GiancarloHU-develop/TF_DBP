@@ -1,3 +1,4 @@
+import { EncabezadoInternoComponent } from '../../shared/encabezado-interno/encabezado-interno.component';
 import { environment } from '../../../environments/environment';
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -12,7 +13,7 @@ import { ReservaService } from '../../core/services/reserva.service';
 @Component({
   selector: 'app-user-profile',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TestComponent, ConsultaComponent],
+  imports: [CommonModule, FormsModule, RouterModule, TestComponent, ConsultaComponent, EncabezadoInternoComponent],
   templateUrl: './user-profile.component.html',
   styleUrls: ['./user-profile.component.css']
 })
