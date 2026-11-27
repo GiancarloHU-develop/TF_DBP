@@ -1,30 +1,30 @@
 <div class="min-h-screen bg-slate-50 pt-6 pb-16 px-4 font-sans antialiased">
   <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
-    
+
     <div class="col-span-1 lg:col-span-3 text-left">
       <a routerLink="/" class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs uppercase tracking-widest shadow-md transition-all cursor-pointer select-none">
         ← Volver a la Landing
       </a>
     </div>
-    
+
     <div class="lg:col-span-1 space-y-6">
       <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs text-center relative overflow-hidden">
-        
+
         <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-blue-700 to-cyan-500"></div>
-        
+
         <div class="w-20 h-20 bg-slate-100 border border-slate-200 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-black text-slate-700 uppercase shadow-inner">
           {{ usuarioLogueado()?.nombres?.charAt(0) }}{{ usuarioLogueado()?.apellido?.charAt(0) }}
         </div>
-        
+
         <h3 class="text-xl font-black text-slate-900 leading-tight uppercase italic tracking-tight">
           {{ usuarioLogueado()?.nombres }} <br>
           <span class="text-blue-700 text-base font-bold not-italic normal-case block mt-0.5">{{ usuarioLogueado()?.apellido }}</span>
         </h3>
-        
+
         <div class="inline-block mt-2 px-2.5 py-1 bg-slate-100 border border-slate-200 rounded-md font-mono text-[10px] font-bold text-slate-500">
           STUDENT_ID: #00{{ usuarioLogueado()?.id }}
         </div>
-        
+
         <div class="mt-6 pt-6 border-t border-slate-100 text-left space-y-3.5 text-xs">
           <div>
             <span class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Correo Institucional</span>
@@ -62,7 +62,7 @@
     </div>
 
     <div class="lg:col-span-2 space-y-8">
-      
+
       <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-xs text-left space-y-6">
         <h4 class="text-base font-black text-slate-900 uppercase italic border-b border-slate-100 pb-2 tracking-tight">Actualizar Información Personal</h4>
         <form (ngSubmit)="actualizarInformacionPerfil()" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -78,7 +78,7 @@
             <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Número de Teléfono</label>
             <input type="text" [(ngModel)]="formTelefono" name="telefono" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:border-blue-700">
           </div>
-          
+
           <button type="submit" class="sm:col-span-2 mt-2 py-3 bg-blue-700 text-white font-bold rounded-xl text-xs uppercase tracking-wider shadow-sm cursor-pointer hover:bg-blue-800 transition-colors">
             Guardar Cambios del Perfil
           </button>
@@ -87,7 +87,7 @@
 
 <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-xs text-left space-y-4">
   <h4 class="text-base font-black text-slate-900 uppercase italic tracking-tight">Mis Consultas y Sesiones</h4>
-  
+
   <div class="space-y-3">
     @for (reserva of misReservas(); track reserva.id) {
       <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row justify-between gap-4">
@@ -134,10 +134,10 @@
   <div class="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl space-y-4 text-left">
       <h2 class="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-3">Datos del Especialista</h2>
-      
+
       <div class="space-y-4">
         <p class="text-xs text-slate-600">El especialista <span class="font-bold">{{ citaParaRevisar().medico_nombre }}</span> ha habilitado sus datos de contacto:</p>
-        
+
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-3">
           <a [href]="'mailto:' + citaParaRevisar().medico_contacto.correo" class="block w-full p-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 hover:border-blue-500 transition-all text-center">
             📧 {{ citaParaRevisar().medico_contacto.correo }}
@@ -217,8 +217,8 @@
 </div>
 
   @if (citaParaRevisar()) {
-  <app-consulta-modal 
-    [citaData]="citaParaRevisar()" 
+  <app-consulta-modal
+    [citaData]="citaParaRevisar()"
     (cerrar)="citaParaRevisar.set(null)">
   </app-consulta-modal>
 }

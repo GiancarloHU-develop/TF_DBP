@@ -1,7 +1,7 @@
-<div *ngIf="cargando" 
+<div *ngIf="cargando"
      class="flex flex-col items-center justify-center py-24 gap-4">
   <svg class="animate-spin h-8 w-8 text-blue-500" viewBox="0 0 24 24" fill="none">
-    <circle class="opacity-25" cx="12" cy="12" r="10" 
+    <circle class="opacity-25" cx="12" cy="12" r="10"
             stroke="currentColor" stroke-width="4"/>
     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
   </svg>
@@ -15,7 +15,7 @@
   <div *ngIf="paso === 'seleccion'" class="flex flex-col gap-6">
 
     <div class="text-center">
-      <span class="inline-block bg-blue-600/20 border border-blue-500/30 text-blue-400 
+      <span class="inline-block bg-blue-600/20 border border-blue-500/30 text-blue-400
                    text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
         Escaneo de Carga Mental
       </span>
@@ -30,9 +30,9 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
       <button (click)="seleccionarRama('ansiedad_social')"
-              class="group flex items-start gap-4 bg-slate-800/60 hover:bg-slate-700/60 
-                     border border-slate-600/40 hover:border-blue-500/50 
-                     rounded-2xl p-5 text-left transition-all duration-200 
+              class="group flex items-start gap-4 bg-slate-800/60 hover:bg-slate-700/60
+                     border border-slate-600/40 hover:border-blue-500/50
+                     rounded-2xl p-5 text-left transition-all duration-200
                      hover:shadow-lg hover:shadow-blue-500/10">
         <span class="text-2xl">😰</span>
         <div>
@@ -46,9 +46,9 @@
       </button>
 
       <button (click)="seleccionarRama('tdah_burnout')"
-              class="group flex items-start gap-4 bg-slate-800/60 hover:bg-slate-700/60 
-                     border border-slate-600/40 hover:border-blue-500/50 
-                     rounded-2xl p-5 text-left transition-all duration-200 
+              class="group flex items-start gap-4 bg-slate-800/60 hover:bg-slate-700/60
+                     border border-slate-600/40 hover:border-blue-500/50
+                     rounded-2xl p-5 text-left transition-all duration-200
                      hover:shadow-lg hover:shadow-blue-500/10">
         <span class="text-2xl">⚡</span>
         <div>
@@ -62,9 +62,9 @@
       </button>
 
       <button (click)="seleccionarRama('depresion_apatia')"
-              class="group flex items-start gap-4 bg-slate-800/60 hover:bg-slate-700/60 
-                     border border-slate-600/40 hover:border-blue-500/50 
-                     rounded-2xl p-5 text-left transition-all duration-200 
+              class="group flex items-start gap-4 bg-slate-800/60 hover:bg-slate-700/60
+                     border border-slate-600/40 hover:border-blue-500/50
+                     rounded-2xl p-5 text-left transition-all duration-200
                      hover:shadow-lg hover:shadow-blue-500/10">
         <span class="text-2xl">🌧️</span>
         <div>
@@ -78,9 +78,9 @@
       </button>
 
       <button (click)="seleccionarRama('perfeccionismo')"
-              class="group flex items-start gap-4 bg-slate-800/60 hover:bg-slate-700/60 
-                     border border-slate-600/40 hover:border-blue-500/50 
-                     rounded-2xl p-5 text-left transition-all duration-200 
+              class="group flex items-start gap-4 bg-slate-800/60 hover:bg-slate-700/60
+                     border border-slate-600/40 hover:border-blue-500/50
+                     rounded-2xl p-5 text-left transition-all duration-200
                      hover:shadow-lg hover:shadow-blue-500/10">
         <span class="text-2xl">🎯</span>
         <div>
@@ -115,12 +115,12 @@
     </div>
 
     <div class="flex items-center gap-2">
-      <span class="bg-blue-600/20 border border-blue-500/30 text-blue-400 
+      <span class="bg-blue-600/20 border border-blue-500/30 text-blue-400
                    text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
         {{ ramaSeleccionada?.replace('_', ' ') }}
       </span>
       <button (click)="paso = 'seleccion'; ramaSeleccionada = null"
-              class="text-slate-500 hover:text-slate-300 text-xs underline 
+              class="text-slate-500 hover:text-slate-300 text-xs underline
                      underline-offset-2 transition-colors">
         Cambiar categoría
       </button>
@@ -136,7 +136,7 @@
 
   <div *ngIf="paso === 'registro'" class="flex flex-col gap-4">
 
-    <div class="bg-slate-800/60 border border-slate-600/40 rounded-2xl p-5 
+    <div class="bg-slate-800/60 border border-slate-600/40 rounded-2xl p-5
                 flex items-center gap-4">
       <div class="bg-blue-600/20 border border-blue-500/30 rounded-xl p-3">
         <span class="text-2xl">📊</span>
@@ -146,7 +146,7 @@
           Evaluación completada
         </p>
         <p class="text-white font-bold text-lg">
-          Puntaje acumulado: 
+          Puntaje acumulado:
           <span class="text-blue-400">{{ state.puntajeTotal }} pts</span>
         </p>
         <p class="text-slate-500 text-xs mt-0.5">

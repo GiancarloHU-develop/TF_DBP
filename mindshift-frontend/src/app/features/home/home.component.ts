@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
@@ -54,12 +55,11 @@ export class HomeComponent implements OnInit {
   verificarSesion() {
     const active    = localStorage.getItem('session_active');
     const datosTest = localStorage.getItem('usuario_mindstep');
-    
+
     if (active) {
       this.usuarioLogueado.set(JSON.parse(active));
     }
-    
-    // Solo cargamos el perfil extendido si el rol activo es de un alumno normal
+
     if (datosTest && this.usuarioLogueado()?.rol === 'usuario') {
       this.perfilReciente.set(JSON.parse(datosTest));
     }
@@ -90,7 +90,7 @@ export class HomeComponent implements OnInit {
     this.perfilReciente.set(perfilNormalizado);
     this.modoReevaluacion.set(false);
 
-    const urlPatch     = `http://localhost:8000/api/usuarios/${perfilNormalizado.id}/`;
+    const urlPatch     = `${environment.apiUrl}/usuarios/${perfilNormalizado.id}/`;
     const payloadPatch = { nivel_riesgo: perfilNormalizado.nivelCargaMental };
 
     this.http.patch<any>(urlPatch, payloadPatch).subscribe({

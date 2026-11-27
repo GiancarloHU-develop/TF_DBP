@@ -1,7 +1,7 @@
 import { Component, signal, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { EspecialistaService } from '../registro-especialista/especialista.service'; 
+import { EspecialistaService } from '../registro-especialista/especialista.service';
 import { ReservaModalComponent } from '../../reserva/reserva-modal.component';
 
 @Component({
@@ -12,8 +12,8 @@ import { ReservaModalComponent } from '../../reserva/reserva-modal.component';
   styleUrls: ['./perfil-especialista.component.css']
 })
 export class PerfilEspecialistaComponent implements OnInit {
-  private route = inject(ActivatedRoute); 
-  private especialistaService = inject(EspecialistaService); 
+  private route = inject(ActivatedRoute);
+  private especialistaService = inject(EspecialistaService);
 
   especialista = signal<any | null>(null);
   mostrarModalCita = signal<boolean>(false);
@@ -40,7 +40,6 @@ export class PerfilEspecialistaComponent implements OnInit {
     });
   }
 
-  // ✅ ESTA ES LA FUNCIÓN QUE TE FALTABA
   esCliente(): boolean {
     const sesion = localStorage.getItem('session_active');
     if (!sesion) return false;
@@ -53,7 +52,7 @@ export class PerfilEspecialistaComponent implements OnInit {
   }
 
   solicitarConsulta() {
-    // Re-validamos por seguridad antes de abrir
+
     if (!this.esCliente()) {
       alert('Acción denegada: Solo los estudiantes pueden solicitar consultas.');
       return;

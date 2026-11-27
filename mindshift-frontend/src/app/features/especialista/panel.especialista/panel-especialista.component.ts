@@ -1,3 +1,4 @@
+import { environment } from '../../../../environments/environment';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -17,23 +18,20 @@ export class PanelEspecialistaComponent implements OnInit {
   private router = inject(Router);
   private reservaService = inject(ReservaService);
 
-  // Estados de modales
   mostrarPopupMedios = signal<boolean>(false);
   mediosContacto = { correo: '', whatsapp: '' };
-  idReservaTemporal: number | null = null; // Guardamos el ID aquí para que no se pierda
-  
-  // Datos
+  idReservaTemporal: number | null = null;
+
   medico = signal<any | null>(null);
   consultas = signal<any[]>([]);
   citaParaRevisar = signal<any | null>(null);
 
-  // Formularios
   formNombres = '';
   formApellidos = '';
   formAgenda = '';
   formTrayectoria = '';
   formAvatar = '';
-  
+
   nuevoTitulo = '';
   nuevoContenido = '';
 
@@ -43,7 +41,7 @@ export class PanelEspecialistaComponent implements OnInit {
 
     const datosMedicos = JSON.parse(sesion);
     this.medico.set(datosMedicos);
-    
+
     this.formNombres = datosMedicos.nombreProfesional || '';
     this.formApellidos = datosMedicos.apellidoProfesional || '';
     this.formAgenda = datosMedicos.enlace_agenda || '';
@@ -62,21 +60,19 @@ export class PanelEspecialistaComponent implements OnInit {
     });
   }
 
-  abrirModalDiagnostico(cita: any) { 
-    this.citaParaRevisar.set(cita); 
+  abrirModalDiagnostico(cita: any) {
+    this.citaParaRevisar.set(cita);
   }
 
-  // PASO 1: Iniciar el proceso de vinculación
  atenderConsulta() {
     const cita = this.citaParaRevisar();
     if (!cita) return;
-    
-    this.idReservaTemporal = cita.id; // Guardamos el ID en la propiedad temporal
-    this.citaParaRevisar.set(null);   // Cerramos el primer modal
-    this.mostrarPopupMedios.set(true); // Abrimos el segundo
+
+    this.idReservaTemporal = cita.id;
+    this.citaParaRevisar.set(null);
+    this.mostrarPopupMedios.set(true);
   }
 
-// En panel-especialista.component.ts
 finalizarVinculacion() {
   const id = this.idReservaTemporal;
   if (!id) return;
@@ -87,9 +83,7 @@ finalizarVinculacion() {
     contacto_whatsapp: this.mediosContacto.whatsapp
   };
 
-  // CAMBIA .put POR .patch
-  // El PATCH es específicamente para actualizaciones parciales
-  this.http.patch(`http://localhost:8000/api/reservas/${id}/`, payload).subscribe({
+  this.http.patch(`${environment.apiUrl}/reservas/${id}/`, payload).subscribe({
     next: () => {
       alert('¡Vinculación confirmada!');
       this.mostrarPopupMedios.set(false);
@@ -107,7 +101,7 @@ finalizarVinculacion() {
       descripcion_trayectoria: this.formTrayectoria,
       avatar_icono: this.formAvatar
     };
-    this.http.put(`http://localhost:8000/api/profesionales/${this.medico().id}/`, payload).subscribe({
+    this.http.put(`${environment.apiUrl}/profesionales/${this.medico().id}/`, payload).subscribe({
       next: (res: any) => {
         const sesionActualizada = { ...this.medico(), ...res };
         localStorage.setItem('session_active', JSON.stringify(sesionActualizada));
@@ -118,7 +112,7 @@ finalizarVinculacion() {
   }
 
   publicarArticulo() {
-    this.http.post('http://localhost:8000/api/publicaciones/', {
+    this.http.post(`${environment.apiUrl}/publicaciones/`, {
       idProfesional: this.medico().id,
       titulo: this.nuevoTitulo,
       contenido: this.nuevoContenido

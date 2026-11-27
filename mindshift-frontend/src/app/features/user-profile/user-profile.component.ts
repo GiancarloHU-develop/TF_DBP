@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +7,7 @@ import { HttpClient } from '@angular/common/http';
 import { PerfilUsuario } from '../../core/models/perfil-usuario.models';
 import { TestComponent } from './test/test.component';
 import { ConsultaComponent } from './components/consulta.component';
-import { ReservaService } from '../../core/services/reserva.service'; 
+import { ReservaService } from '../../core/services/reserva.service';
 
 @Component({
   selector: 'app-user-profile',
@@ -20,23 +21,21 @@ export class UserProfileComponent implements OnInit {
   private http   = inject(HttpClient);
   private reservaService = inject(ReservaService);
 
-  // Señales únicas
   misReservas = signal<any[]>([]);
   usuarioLogueado  = signal<PerfilUsuario | null>(null);
   mostrarTestPopup = signal<boolean>(false);
   mostrarCitaPopup = signal<boolean>(false);
-  
-  // Usaremos 'citaParaRevisar' para el modal de contacto y detalles
+
   citaParaRevisar = signal<any | null>(null);
   testSeleccionado = signal<any | null>(null);
 
   formNombre   = '';
-  formApellido = ''; 
+  formApellido = '';
   formTelefono = '';
 
 ngOnInit() {
   this.cargarDatosUsuario();
-  this.cargarMisReservas(); // <-- Si esto se llama en otro sitio (como un constructor o un setter), se duplica
+  this.cargarMisReservas();
 }
 
   cargarMisReservas() {
@@ -67,7 +66,6 @@ ngOnInit() {
     }
   }
 
-  // Lógica para Tests
   abrirTest(intento: any) {
     if (intento) {
       this.testSeleccionado.set(intento);
@@ -82,19 +80,17 @@ ngOnInit() {
     this.testSeleccionado.set(null);
   }
 
-  // Lógica para Contacto y Detalles (Modal Unificado)
   abrirModalContacto(reserva: any) {
     this.citaParaRevisar.set(reserva);
   }
 
 cerrarCita() {
-  this.citaParaRevisar.set(null); // Limpiamos la señal unificada
+  this.citaParaRevisar.set(null);
 }
 
-  // Resto de métodos
   eliminarIntentoTest(idTest: number | string, indice: number) {
     if (!idTest || !confirm('¿Eliminar este diagnóstico?')) return;
-    this.http.delete(`http://localhost:8000/api/historial-tests/${idTest}/`).subscribe({
+    this.http.delete(`${environment.apiUrl}/historial-tests/${idTest}/`).subscribe({
       next: () => {
         const usuarioActual = this.usuarioLogueado();
         if (usuarioActual?.historial) {
@@ -115,5 +111,4 @@ cerrarCita() {
     alert('Perfil actualizado correctamente.');
   }
 
-  
 }

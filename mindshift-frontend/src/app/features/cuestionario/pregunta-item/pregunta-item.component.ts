@@ -12,11 +12,11 @@ export class PreguntaItemComponent {
   @Input() pregunta: any;
   @Output() respuestaSeleccionada = new EventEmitter<number>();
 
-  opcionSeleccionada: number | null = null; // ✅ feedback visual al seleccionar
+  opcionSeleccionada: number | null = null;
 
   enviarRespuesta(valor: number) {
     this.opcionSeleccionada = valor;
-    // pequeño delay para que el usuario vea la selección antes de avanzar
+
     setTimeout(() => {
       this.opcionSeleccionada = null;
       this.respuestaSeleccionada.emit(valor);

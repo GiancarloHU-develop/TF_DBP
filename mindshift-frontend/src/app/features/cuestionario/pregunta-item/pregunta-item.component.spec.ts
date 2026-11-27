@@ -8,9 +8,9 @@ import { CommonModule } from '@angular/common';
   template: `
     <div class="pregunta-box" *ngIf="datos">
       <h3>{{ datos.enunciado || 'Cargando enunciado...' }}</h3>
-      
+
       <div class="opciones-container">
-        <button *ngFor="let op of datos.opciones" 
+        <button *ngFor="let op of datos.opciones"
                 (click)="seleccionar(op.valor_puntos)"
                 class="opcion-btn">
           {{ op.contenido }}

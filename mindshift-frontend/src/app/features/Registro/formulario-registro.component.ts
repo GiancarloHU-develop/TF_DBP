@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, Output, EventEmitter, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,7 +25,7 @@ export class FormularioRegistroComponent {
   usuario = {
     nombre:            '',
     apellido:          '',
-    email:             '',  // ✅ único campo, sirve para registro y login
+    email:             '',
     telefono:          '',
     password:          '',
     confirmarPassword: ''
@@ -54,7 +55,7 @@ export class FormularioRegistroComponent {
     }
 
     this.cargando = true;
-    const url = 'http://localhost:8000/api/usuarios/registro/';
+    const url = `${environment.apiUrl}/usuarios/registro/`;
 
     const payload = {
       nombre:   this.usuario.nombre,
@@ -62,7 +63,7 @@ export class FormularioRegistroComponent {
       email:    this.usuario.email,
       telefono: this.usuario.telefono,
       password: this.usuario.password,
-      puntaje:  this.testState.puntajeTotal  // ✅ el dato que faltaba
+      puntaje:  this.testState.puntajeTotal
     };
 
     this.http.post<any>(url, payload).subscribe({
@@ -86,10 +87,10 @@ export class FormularioRegistroComponent {
     }
 
     this.cargando = true;
-    const url = 'http://localhost:8000/api/usuarios/login/';
+    const url = `${environment.apiUrl}/usuarios/login/`;
 
     const payload = {
-      username: this.usuario.email,    // ✅ views.py espera 'username' para el login
+      username: this.usuario.email,
       password: this.usuario.password
     };
 

@@ -11,7 +11,7 @@ describe('BuscadorExpertosComponent', () => {
       imports: [BuscadorExpertosComponent]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(BuscadorExpertosComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

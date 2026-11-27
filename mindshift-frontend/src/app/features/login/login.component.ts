@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, signal, output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,7 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 export class LoginComponent {
   private router = inject(Router);
   private http   = inject(HttpClient);
-  private apiUrl = 'http://localhost:8000/api';
+  private apiUrl = environment.apiUrl;
 
   alCerrar        = output<void>();
   rolSeleccionado = signal<'usuario' | 'especialista'>('usuario');
@@ -29,7 +30,7 @@ export class LoginComponent {
   cambiarRol(nuevoRol: 'usuario' | 'especialista') {
     this.rolSeleccionado.set(nuevoRol);
     this.errorMensaje.set(null);
-    // Limpiamos los campos al cambiar de pestaña para evitar cruces
+
     this.credenciales.identificador = '';
     this.credenciales.password = '';
   }
@@ -64,7 +65,6 @@ export class LoginComponent {
       next: (res) => {
         this.cargando.set(false);
 
-        // ✅ Sesión limpia de Alumno
         localStorage.setItem('session_active', JSON.stringify({
           rol:     'usuario',
           id:      res.id,
@@ -101,7 +101,6 @@ private loginEspecialista(id: string, pass: string) {
     next: (res) => {
       this.cargando.set(false);
 
-      // ✅ Misma estructura completa para que el panel funcione
       const sesionCompleta = {
         rol:                     'especialista',
         id:                      res.id,

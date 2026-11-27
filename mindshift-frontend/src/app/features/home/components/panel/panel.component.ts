@@ -3,11 +3,10 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { EspecialistaService } from '../../../especialista/registro-especialista/especialista.service';
 
-// 🎯 Sincronizado con el modelo exacto de Django
 export interface Especialista {
-  id?: number; 
-  nombreProfesional: string;    // 👈 Cambiado para coincidir con el ORM
-  apellidoProfesional: string;  // 👈 Cambiado para coincidir con el ORM
+  id?: number;
+  nombreProfesional: string;
+  apellidoProfesional: string;
   especialidad: string;
   descripcion_trayectoria: string;
   universidad: string;
@@ -40,7 +39,6 @@ export class AppPanelComponent implements OnInit {
     });
   }
 
-  // 📐 ESTILO DE DESPLAZAMIENTO: Ajustado a -314px por tarjeta para que el slider ruede perfecto
   estiloDesplazamiento = computed(() => {
     const pixeles = this.indiceActual() * -314;
     return `translateX(${pixeles}px)`;

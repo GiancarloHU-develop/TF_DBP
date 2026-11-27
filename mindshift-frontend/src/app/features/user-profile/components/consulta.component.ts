@@ -6,12 +6,12 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './consulta.component.html',
-  styles: [] 
+  styles: []
 })
 export class ConsultaComponent {
-  // Recibe la reserva completa desde el padre
-  @Input() citaData: any; 
-  // Emite un evento para cerrar el modal
+
+  @Input() citaData: any;
+
   @Output() cerrar = new EventEmitter<void>();
 
   cerrarModal() {

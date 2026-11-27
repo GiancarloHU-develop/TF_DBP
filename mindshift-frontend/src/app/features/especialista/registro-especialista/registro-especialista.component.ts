@@ -16,31 +16,27 @@ export class RegistroEspecialistaComponent {
   private router = inject(Router);
   private especialistaService = inject(EspecialistaService);
 
-  // 🔄 Control del flujo del formulario
   pasoActual = signal<number>(1);
   terminosAceptados = signal<boolean>(false);
 
-  // 📝 Señales Atómicas e Independientes
   username = signal<string>('');
   password = signal<string>('');
   correo = signal<string>('');
-  
+
   nombreCompleto = signal<string>('');
   colegiatura = signal<string>('');
   universidad = signal<string>('');
   especialidad = signal<string>('Psicología Clínica');
-  
+
   pais = signal<string>('Perú');
   idiomas = signal<string>('Español');
   publicoObjetivo = signal<string>('MODERADO');
   descripcion = signal<string>('');
-  genero = signal<string>('Femenino'); // 🧬 Nueva señal para el género
+  genero = signal<string>('Femenino');
 
-  // 📸 Señales para procesar la subida del archivo físico
-  imagenBase64 = signal<string>(''); 
+  imagenBase64 = signal<string>('');
   imagenPrevia = signal<string>('');
 
-  // 🎛️ Validadores Reactivos Letra por Letra
   paso1Valido = computed(() => {
     return this.username().trim().length >= 4 &&
            this.password().trim().length >= 4 &&
@@ -57,7 +53,6 @@ export class RegistroEspecialistaComponent {
     return this.descripcion().trim().length >= 10 && this.terminosAceptados();
   });
 
-  // 🧭 Métodos de Navegación del Formulario
   siguientePaso() {
     if (this.pasoActual() === 1 && this.paso1Valido()) {
       this.pasoActual.set(2);
@@ -72,10 +67,9 @@ export class RegistroEspecialistaComponent {
     }
   }
 
-  // 📥 MÉTODOS DE CONVERSIÓN: Captura la imagen local del PC y la convierte a String
   alSeleccionarArchivo(event: any) {
     const archivo: File = event.target.files[0];
-    
+
     if (archivo) {
       if (!archivo.type.startsWith('image/')) {
         alert('Por favor, selecciona un archivo de tipo imagen válido.');
@@ -83,11 +77,11 @@ export class RegistroEspecialistaComponent {
       }
 
       const lector = new FileReader();
-      
+
       lector.onload = () => {
         const cadenaResultado = lector.result as string;
-        this.imagenPrevia.set(cadenaResultado); // Genera la previsualización en el HTML
-        this.imagenBase64.set(cadenaResultado); // Genera la cadena Base64 pura
+        this.imagenPrevia.set(cadenaResultado);
+        this.imagenBase64.set(cadenaResultado);
       };
 
       lector.readAsDataURL(archivo);
@@ -116,7 +110,7 @@ guardarEspecialista() {
 
   this.especialistaService.registrarEspecialista(nuevoMedico).subscribe({
     next: (respuesta: any) => {
-      // ✅ session_active con TODOS los campos que necesita el panel
+
       const sesionCompleta = {
         rol:                     'especialista',
         id:                      respuesta.id,
@@ -140,7 +134,7 @@ guardarEspecialista() {
       alert('¡Registro corporativo enviado con éxito!');
       this.router.navigate(['/dashboard-especialista'])
           .then(() => window.location.reload());
-          
+
     alert('¡Registro corporativo enviado con éxito!');
       this.router.navigate(['/dashboard-especialista']);
     },

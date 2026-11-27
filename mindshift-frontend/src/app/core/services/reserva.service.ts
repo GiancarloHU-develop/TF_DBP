@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
@@ -7,13 +8,11 @@ import { map, Observable } from 'rxjs';
 })
 export class ReservaService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8000/api/reservas/';
+  private apiUrl = `${environment.apiUrl}/reservas/`;
 
-  // ✅ Este es el método que Angular dice que no encuentra
-// En reserva.service.ts
 obtenerReservasPorUsuario(idUsuario: number): Observable<any[]> {
   return this.http.get<any[]>(`${this.apiUrl}?idUsuario=${idUsuario}`).pipe(
-    // Operador map para filtrar duplicados por ID antes de que lleguen al componente
+
     map((reservas: any[]) => {
       const unicas = new Map();
       reservas.forEach(r => unicas.set(r.id, r));
@@ -29,5 +28,5 @@ obtenerReservasPorUsuario(idUsuario: number): Observable<any[]> {
   obtenerTodasLasReservas(): Observable<any[]> {
     return this.http.get<any[]>(this.apiUrl);
   }
-  
+
 }

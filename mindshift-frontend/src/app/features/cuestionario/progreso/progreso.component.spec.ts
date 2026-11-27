@@ -11,7 +11,7 @@ describe('ProgresoComponent', () => {
       imports: [ProgresoComponent]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(ProgresoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

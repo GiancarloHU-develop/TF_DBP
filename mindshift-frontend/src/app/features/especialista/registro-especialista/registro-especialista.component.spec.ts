@@ -11,7 +11,7 @@ describe('RegistroEspecialistaComponent', () => {
       imports: [RegistroEspecialistaComponent]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(RegistroEspecialistaComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

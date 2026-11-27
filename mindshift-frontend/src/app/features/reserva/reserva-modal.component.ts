@@ -13,7 +13,7 @@ import { ReservaService } from '../../core/services/reserva.service';
 export class ReservaModalComponent {
   private reservaService = inject(ReservaService);
 
-  @Input() medico: any; 
+  @Input() medico: any;
   @Output() cerrar = new EventEmitter<void>();
 
   mensajeEstudiante = signal<string>('');
@@ -23,7 +23,7 @@ export class ReservaModalComponent {
   confirmarReserva() {
     this.error.set(null);
     const sesion = localStorage.getItem('session_active');
-    
+
     if (!sesion) {
       this.error.set('Debes iniciar sesión para enviar una solicitud.');
       return;
@@ -38,13 +38,12 @@ export class ReservaModalComponent {
 
     this.cargando.set(true);
 
-    // Creamos el objeto de solicitud incluyendo el mensaje
     const reservaData = {
       idUsuario: usuario.id,
       idProfesional: this.medico.id,
-      motivo: this.mensajeEstudiante(), // Aquí pasamos el mensaje del estudiante
+      motivo: this.mensajeEstudiante(),
       fecha: new Date().toISOString(),
-      estado: 'Pendiente' // Estado inicial para que el especialista lo vea
+      estado: 'Pendiente'
     };
 
     this.reservaService.crearReserva(reservaData).subscribe({

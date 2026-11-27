@@ -1,7 +1,7 @@
 export interface PerfilUsuario {
   id:               number;
   nombres:          string;
-  apellido:         string;   // ✅ singular — coincide con Django
+  apellido:         string;
   correo:           string;
   telefono?:        string;
   nivelCargaMental?: string;

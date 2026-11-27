@@ -6,12 +6,12 @@ export class TestStateService {
   indiceActual = 0;
   puntajeTotal = 0;
 
-  setPreguntas(data: any[]) { 
-    this.preguntas = data; 
+  setPreguntas(data: any[]) {
+    this.preguntas = data;
   }
 
-  obtenerPreguntaActual() { 
-    return this.preguntas[this.indiceActual]; 
+  obtenerPreguntaActual() {
+    return this.preguntas[this.indiceActual];
   }
 
   procesarRespuesta(valor: number) {
@@ -19,7 +19,7 @@ export class TestStateService {
     this.indiceActual++;
   }
 
-  estaTerminado(): boolean { 
-    return this.preguntas.length > 0 && this.indiceActual >= this.preguntas.length; 
+  estaTerminado(): boolean {
+    return this.preguntas.length > 0 && this.indiceActual >= this.preguntas.length;
   }
 }

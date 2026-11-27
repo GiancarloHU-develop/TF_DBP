@@ -8,8 +8,8 @@ import { CommonModule } from '@angular/common';
   templateUrl: './test.component.html'
 })
 export class TestComponent {
-  // 🎯 Recibe dinámicamente el intento seleccionado de la tabla del perfil
-  @Input() testData: any = null; 
+
+  @Input() testData: any = null;
   @Output() cerrar = new EventEmitter<void>();
 
   cerrarModal() {
