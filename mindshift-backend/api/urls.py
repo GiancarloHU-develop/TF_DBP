@@ -1,12 +1,11 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-# IMPORTANTE: Estos son los ÚNICOS ViewSets que existen ahora
 from .views import (
-    EscenarioViewSet, 
-    OpcionesViewSet, 
-    UsuarioViewSet, 
-    ProfesionalViewSet, 
-    ReservaViewSet
+    EscenarioViewSet,
+    OpcionesViewSet,
+    UsuarioViewSet,
+    ProfesionalViewSet,
+    ReservaViewSet,
 )
 
 router = DefaultRouter()

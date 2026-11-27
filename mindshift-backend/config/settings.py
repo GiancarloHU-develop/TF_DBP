@@ -1,15 +1,31 @@
 import os
 from pathlib import Path
 
-# 1. RUTAS BASE DEL PROYECTO
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# 2. CONFIGURACIÓN DE SEGURIDAD (DESARROLLO)
-SECRET_KEY = 'django-insecure-mindshift-key-generica-para-desarrollo'
-DEBUG = True
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
-# 3. APLICACIONES DEL SISTEMA
+def cargar_env(ruta):
+    if not ruta.exists():
+        return
+    for linea in ruta.read_text(encoding='utf-8').splitlines():
+        linea = linea.strip()
+        if not linea or linea.startswith('#') or '=' not in linea:
+            continue
+        clave, valor = linea.split('=', 1)
+        os.environ.setdefault(clave.strip(), valor.strip())
+
+
+cargar_env(BASE_DIR / '.env')
+
+
+def lista_env(nombre, defecto):
+    return [v.strip() for v in os.environ.get(nombre, defecto).split(',') if v.strip()]
+
+
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-mindshift-dev-key')
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() == 'true'
+ALLOWED_HOSTS = lista_env('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1')
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -17,16 +33,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
-    # Módulos para la API y CORS
     'rest_framework',
     'corsheaders',
     'api',
 ]
 
-# 4. MIDDLEWARES (PROCESADORES DE PETICIONES)
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',  # Crucial al inicio para interceptar CORS
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -36,10 +49,8 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# 5. CONFIGURACIÓN DE ENRUTAMIENTO GENERAL
 ROOT_URLCONF = 'config.urls'
 
-# 6. MOTOR DE PLANTILLAS (RESTAURADO)
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -58,7 +69,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-# 7. BASE DE DATOS LOCAL (SQLITE3)
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -66,7 +76,6 @@ DATABASES = {
     }
 }
 
-# 8. VALIDACIÓN DE CONTRASEÑAS
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -74,17 +83,12 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# 9. INTERNACIONALIZACIÓN (Configurado para Perú / Español)
 LANGUAGE_CODE = 'es-pe'
 TIME_ZONE = 'America/Lima'
 USE_I18N = True
 USE_TZ = True
 
-# 10. ARCHIVOS ESTÁTICOS
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# 11. ORÍGENES PERMITIDOS PARA ANGULAR
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:4200",
-]
+CORS_ALLOWED_ORIGINS = lista_env('CORS_ALLOWED_ORIGINS', 'http://localhost:4200')
