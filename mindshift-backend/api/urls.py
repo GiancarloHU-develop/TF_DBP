@@ -7,6 +7,7 @@ from .views import (
     ProfesionalViewSet,
     ReservaViewSet,
     PublicacionViewSet,
+    HistorialTestViewSet,
 )
 
 router = DefaultRouter()
@@ -15,6 +16,7 @@ router.register(r'opciones', OpcionesViewSet, basename='opcion')
 router.register(r'usuarios', UsuarioViewSet, basename='usuario')
 router.register(r'profesionales', ProfesionalViewSet, basename='profesional')
 router.register(r'publicaciones', PublicacionViewSet, basename='publicacion')
+router.register(r'historial-tests', HistorialTestViewSet, basename='historial-test')
 router.register(r'reservas', ReservaViewSet, basename='reserva')
 
 urlpatterns = [

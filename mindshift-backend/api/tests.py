@@ -1,7 +1,7 @@
 from django.test import TestCase
 from rest_framework.test import APIClient
 from .credenciales import esta_cifrada
-from .models import Usuario, Profesional
+from .models import Usuario, Profesional, HistorialTest
 
 class AutenticacionTests(TestCase):
     def setUp(self):
@@ -10,7 +10,7 @@ class AutenticacionTests(TestCase):
     def test_registro_guarda_clave_cifrada_y_permite_login(self):
         respuesta = self.client.post('/api/usuarios/registro/', {
             'nombre': 'Ana', 'apellido': 'Lopez', 'email': 'ana@correo.com',
-            'telefono': '999', 'password': 'secreta123', 'puntaje': 12,
+            'telefono': '999', 'password': 'secreta123', 'puntaje': 20,
         }, format='json')
         self.assertEqual(respuesta.status_code, 201)
         self.assertEqual(respuesta.data['nivel_riesgo'], 'MODERADO')
@@ -73,3 +73,47 @@ class PublicacionesTests(TestCase):
             }, format='json')
         lista = self.client.get(f'/api/publicaciones/?idProfesional={self.profesional.id}')
         self.assertEqual(len(lista.data), 1)
+
+
+class HistorialTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.usuario = Usuario.objects.create(
+            nombreUsuario='Ana', apellidoUsuario='Lopez', telefonoUsuario='1',
+            correoUsuario='ana@correo.com', clave='x',
+        )
+
+    def test_registro_crea_primer_intento_en_el_historial(self):
+        respuesta = self.client.post('/api/usuarios/registro/', {
+            'nombre': 'Luis', 'apellido': 'Paz', 'email': 'luis@correo.com',
+            'telefono': '9', 'password': 'secreta123', 'puntaje': 35,
+        }, format='json')
+        self.assertEqual(respuesta.data['nivel_riesgo'], 'CRITICO')
+        self.assertEqual(len(respuesta.data['historial']), 1)
+
+    def test_crear_intento_actualiza_el_nivel_del_usuario(self):
+        respuesta = self.client.post('/api/historial-tests/', {
+            'idUsuario': self.usuario.id, 'puntuacion_total': 20,
+        }, format='json')
+        self.assertEqual(respuesta.status_code, 201)
+        self.assertEqual(respuesta.data['nivel_carga_calculado'], 'MODERADO')
+        self.usuario.refresh_from_db()
+        self.assertEqual(self.usuario.nivel_riesgo, 'MODERADO')
+
+    def test_eliminar_intento_recalcula_el_nivel(self):
+        HistorialTest.objects.create(idUsuario=self.usuario, puntuacion_total=5, nivel_carga_calculado='BAJO')
+        ultimo = HistorialTest.objects.create(idUsuario=self.usuario, puntuacion_total=40, nivel_carga_calculado='CRITICO')
+        respuesta = self.client.delete(f'/api/historial-tests/{ultimo.id}/')
+        self.assertEqual(respuesta.status_code, 204)
+        self.usuario.refresh_from_db()
+        self.assertEqual(self.usuario.nivel_riesgo, 'BAJO')
+
+    def test_login_devuelve_el_historial(self):
+        self.client.post('/api/usuarios/registro/', {
+            'nombre': 'Eva', 'apellido': 'Ruiz', 'email': 'eva@correo.com',
+            'telefono': '9', 'password': 'secreta123', 'puntaje': 3,
+        }, format='json')
+        login = self.client.post('/api/usuarios/login/', {
+            'username': 'eva@correo.com', 'password': 'secreta123',
+        }, format='json')
+        self.assertEqual(len(login.data['historial']), 1)

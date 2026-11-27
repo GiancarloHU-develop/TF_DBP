@@ -1,21 +1,20 @@
 from rest_framework import viewsets, status
 from rest_framework.response import Response
 from rest_framework.decorators import action
-from .models import Usuario, Escenario, Opciones, Profesional, Reserva, Publicacion
+from .models import Usuario, Escenario, Opciones, Profesional, Reserva, Publicacion, HistorialTest
 from .serializers import (
     UsuarioSerializer, EscenarioSerializer, OpcionesSerializer,
-    ProfesionalSerializer, ReservaSerializer, PublicacionSerializer
+    ProfesionalSerializer, ReservaSerializer, PublicacionSerializer,
+    HistorialTestSerializer
 )
 from .credenciales import verificar
+from .niveles import calcular_nivel
 
 CREDENCIALES_INVALIDAS = {"error": "Credenciales inválidas"}
 
-def calcular_nivel(puntaje):
-    if puntaje >= 18:
-        return "CRITICO"
-    if puntaje >= 10:
-        return "MODERADO"
-    return "BAJO"
+def historial_de(usuario):
+    return HistorialTestSerializer(usuario.historial.all(), many=True).data
+
 
 class UsuarioViewSet(viewsets.ModelViewSet):
     queryset = Usuario.objects.all()
@@ -45,6 +44,9 @@ class UsuarioViewSet(viewsets.ModelViewSet):
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
         usuario = serializer.save()
+        HistorialTest.objects.create(
+            idUsuario=usuario, puntuacion_total=puntaje, nivel_carga_calculado=nivel
+        )
         return Response({
             "status": "Éxito",
             "id": usuario.id,
@@ -52,7 +54,8 @@ class UsuarioViewSet(viewsets.ModelViewSet):
             "apellido": usuario.apellidoUsuario,
             "correo": usuario.correoUsuario,
             "nivel_riesgo": usuario.nivel_riesgo,
-            "puntaje": puntaje
+            "puntaje": puntaje,
+            "historial": historial_de(usuario)
         }, status=status.HTTP_201_CREATED)
 
     @action(detail=False, methods=['post'], url_path='login')
@@ -70,7 +73,8 @@ class UsuarioViewSet(viewsets.ModelViewSet):
             "nombres": usuario.nombreUsuario,
             "apellido": usuario.apellidoUsuario,
             "correo": usuario.correoUsuario,
-            "nivel_riesgo": usuario.nivel_riesgo
+            "nivel_riesgo": usuario.nivel_riesgo,
+            "historial": historial_de(usuario)
         }, status=status.HTTP_200_OK)
 
 class EscenarioViewSet(viewsets.ModelViewSet):
@@ -147,3 +151,22 @@ class PublicacionViewSet(viewsets.ModelViewSet):
         if profesional_id:
             queryset = queryset.filter(idProfesional=profesional_id)
         return queryset
+
+
+class HistorialTestViewSet(viewsets.ModelViewSet):
+    serializer_class = HistorialTestSerializer
+    http_method_names = ['get', 'post', 'delete', 'head', 'options']
+
+    def get_queryset(self):
+        queryset = HistorialTest.objects.all()
+        usuario_id = self.request.query_params.get('idUsuario')
+        if usuario_id:
+            queryset = queryset.filter(idUsuario=usuario_id)
+        return queryset
+
+    def perform_destroy(self, instance):
+        usuario = instance.idUsuario
+        instance.delete()
+        ultimo = usuario.historial.last()
+        usuario.nivel_riesgo = ultimo.nivel_carga_calculado if ultimo else None
+        usuario.save(update_fields=['nivel_riesgo'])

@@ -1,6 +1,7 @@
 from rest_framework import serializers
-from .models import Escenario, Opciones, Usuario, Profesional, Reserva, Publicacion
+from .models import Escenario, Opciones, Usuario, Profesional, Reserva, Publicacion, HistorialTest
 from .credenciales import cifrar
+from .niveles import calcular_nivel
 
 class OpcionesSerializer(serializers.ModelSerializer):
     class Meta:
@@ -13,6 +14,24 @@ class EscenarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Escenario
         fields = ['id', 'categoria', 'enunciado', 'orden', 'opciones']
+
+class HistorialTestSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HistorialTest
+        fields = [
+            'id', 'idUsuario', 'puntuacion_total', 'nivel_carga_calculado',
+            'distorsion_dominante', 'fecha_evaluacion'
+        ]
+        read_only_fields = ['nivel_carga_calculado', 'fecha_evaluacion']
+
+    def create(self, validated_data):
+        validated_data['nivel_carga_calculado'] = calcular_nivel(validated_data.get('puntuacion_total', 0))
+        intento = super().create(validated_data)
+        usuario = intento.idUsuario
+        usuario.nivel_riesgo = intento.nivel_carga_calculado
+        usuario.save(update_fields=['nivel_riesgo'])
+        return intento
+
 
 class UsuarioSerializer(serializers.ModelSerializer):
     class Meta:

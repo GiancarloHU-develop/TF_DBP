@@ -28,6 +28,20 @@ class Usuario(models.Model):
     def __str__(self):
         return f"{self.nombreUsuario} {self.apellidoUsuario}"
 
+class HistorialTest(models.Model):
+    idUsuario = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='historial')
+    puntuacion_total = models.IntegerField(default=0)
+    nivel_carga_calculado = models.TextField()
+    distorsion_dominante = models.TextField(null=True, blank=True)
+    fecha_evaluacion = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['fecha_evaluacion', 'id']
+
+    def __str__(self):
+        return f"{self.idUsuario} - {self.nivel_carga_calculado} ({self.puntuacion_total})"
+
+
 class Profesional(models.Model):
     nombreProfesional = models.TextField()
     apellidoProfesional = models.TextField()
