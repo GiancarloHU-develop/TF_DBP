@@ -1,65 +1,85 @@
 from rest_framework import serializers
 from .models import Escenario, Opciones, Usuario, Profesional, Reserva
+from .credenciales import cifrar
+
 
 class OpcionesSerializer(serializers.ModelSerializer):
     class Meta:
         model = Opciones
         fields = ['id', 'idEscenario', 'contenido', 'valor_puntos']
 
+
 class EscenarioSerializer(serializers.ModelSerializer):
     opciones = OpcionesSerializer(many=True, read_only=True)
+
     class Meta:
         model = Escenario
         fields = ['id', 'categoria', 'enunciado', 'orden', 'opciones']
+
 
 class UsuarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Usuario
         fields = [
-            'id', 'nombreUsuario', 'apellidoUsuario', 'telefonoUsuario', 
+            'id', 'nombreUsuario', 'apellidoUsuario', 'telefonoUsuario',
             'correoUsuario', 'clave', 'nivel_riesgo', 'generoUsuario'
         ]
-        extra_kwargs = {'clave': {'write_only': True}}
+        extra_kwargs = {'clave': {'write_only': True, 'required': False}}
+
+    def create(self, validated_data):
+        if validated_data.get('clave'):
+            validated_data['clave'] = cifrar(validated_data['clave'])
+        return super().create(validated_data)
+
+    def update(self, instance, validated_data):
+        if validated_data.get('clave'):
+            validated_data['clave'] = cifrar(validated_data['clave'])
+        else:
+            validated_data.pop('clave', None)
+        return super().update(instance, validated_data)
+
 
 class ProfesionalSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profesional
         fields = [
-            'id', 'nombreProfesional', 'apellidoProfesional', 'telefonoProfesional', 
+            'id', 'nombreProfesional', 'apellidoProfesional', 'telefonoProfesional',
             'correoProfesional', 'clave', 'especialidad', 'validacion', 'universidad',
             'avatar_icono', 'descripcion_trayectoria', 'enlace_agenda', 'generoProfesional'
         ]
-        extra_kwargs = {
-            'clave': {'write_only': True, 'required': False} 
-        }
+        extra_kwargs = {'clave': {'write_only': True, 'required': False}}
+
+    def create(self, validated_data):
+        if validated_data.get('clave'):
+            validated_data['clave'] = cifrar(validated_data['clave'])
+        return super().create(validated_data)
 
     def update(self, instance, validated_data):
-        if 'clave' in validated_data:
-            instance.clave = validated_data.pop('clave')
-        for attr, value in validated_data.items():
-            setattr(instance, attr, value)
-        instance.save()
-        return instance
+        if validated_data.get('clave'):
+            validated_data['clave'] = cifrar(validated_data['clave'])
+        else:
+            validated_data.pop('clave', None)
+        return super().update(instance, validated_data)
+
+
 class ReservaSerializer(serializers.ModelSerializer):
-    # ... tus campos (se quedan igual) ...
     alumno_nombre = serializers.SerializerMethodField()
     alumno_correo = serializers.SerializerMethodField()
     nivel_riesgo = serializers.SerializerMethodField()
     medico_nombre = serializers.SerializerMethodField()
     medico_contacto = serializers.SerializerMethodField()
-    
+
     contacto_correo = serializers.EmailField(write_only=True, required=False)
     contacto_whatsapp = serializers.URLField(write_only=True, required=False)
 
     class Meta:
         model = Reserva
         fields = [
-            'id', 'idUsuario', 'idProfesional', 'estado', 'fecha', 'motivo', 
-            'contacto_correo', 'contacto_whatsapp', 
-            'alumno_nombre', 'alumno_correo', 'nivel_riesgo', 
+            'id', 'idUsuario', 'idProfesional', 'estado', 'fecha', 'motivo',
+            'contacto_correo', 'contacto_whatsapp',
+            'alumno_nombre', 'alumno_correo', 'nivel_riesgo',
             'medico_nombre', 'medico_contacto'
         ]
-        # AGREGA ESTO PARA HACER LOS CAMPOS OPCIONALES EN ACTUALIZACIONES
         extra_kwargs = {
             'idUsuario': {'required': False},
             'idProfesional': {'required': False},
@@ -69,16 +89,24 @@ class ReservaSerializer(serializers.ModelSerializer):
         }
 
     def get_alumno_nombre(self, obj):
-        return f"{obj.idUsuario.nombreUsuario} {obj.idUsuario.apellidoUsuario}" if obj.idUsuario else "Usuario no encontrado"
+        if not obj.idUsuario:
+            return "Usuario no encontrado"
+        return f"{obj.idUsuario.nombreUsuario} {obj.idUsuario.apellidoUsuario}"
 
     def get_medico_nombre(self, obj):
-        return f"Dr(a). {obj.idProfesional.nombreProfesional} {obj.idProfesional.apellidoProfesional}" if obj.idProfesional else "Profesional no asignado"
+        if not obj.idProfesional:
+            return "Profesional no asignado"
+        return f"Dr(a). {obj.idProfesional.nombreProfesional} {obj.idProfesional.apellidoProfesional}"
 
     def get_alumno_correo(self, obj):
-        return obj.idUsuario.correoUsuario if obj.estado == 'Aceptado' and obj.idUsuario else "Oculto"
+        if obj.estado == 'Aceptado' and obj.idUsuario:
+            return obj.idUsuario.correoUsuario
+        return "Oculto"
 
     def get_nivel_riesgo(self, obj):
-        return obj.idUsuario.nivel_riesgo if obj.estado == 'Aceptado' and obj.idUsuario else "Bloqueado"
+        if obj.estado == 'Aceptado' and obj.idUsuario:
+            return obj.idUsuario.nivel_riesgo
+        return "Bloqueado"
 
     def get_medico_contacto(self, obj):
         if obj.estado == 'Aceptado' and obj.idProfesional:
@@ -90,18 +118,14 @@ class ReservaSerializer(serializers.ModelSerializer):
         return {"mensaje": "Privado"}
 
     def create(self, validated_data):
-        # Manejo de creación inicial
         return Reserva.objects.create(**validated_data)
 
     def update(self, instance, validated_data):
         instance.estado = validated_data.get('estado', instance.estado)
         instance.motivo = validated_data.get('motivo', instance.motivo)
-        
-        # Guardar los campos de contacto si vienen en el PUT
         if 'contacto_correo' in validated_data:
             instance.contacto_correo = validated_data['contacto_correo']
         if 'contacto_whatsapp' in validated_data:
             instance.contacto_whatsapp = validated_data['contacto_whatsapp']
-            
         instance.save()
         return instance
