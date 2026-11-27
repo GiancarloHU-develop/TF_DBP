@@ -1,3 +1,4 @@
+import { EncabezadoInternoComponent } from '../../../shared/encabezado-interno/encabezado-interno.component';
 import { Component, signal, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
@@ -7,7 +8,7 @@ import { ReservaModalComponent } from '../../reserva/reserva-modal.component';
 @Component({
   selector: 'app-perfil-especialista',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReservaModalComponent],
+  imports: [CommonModule, RouterModule, ReservaModalComponent, EncabezadoInternoComponent],
   templateUrl: './perfil-especialista.component.html',
   styleUrls: ['./perfil-especialista.component.css']
 })

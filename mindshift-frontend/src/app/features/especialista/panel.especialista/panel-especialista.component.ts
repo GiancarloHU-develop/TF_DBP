@@ -1,3 +1,4 @@
+import { EncabezadoInternoComponent } from '../../../shared/encabezado-interno/encabezado-interno.component';
 import { environment } from '../../../../environments/environment';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -9,7 +10,7 @@ import { ReservaService } from '../../../core/services/reserva.service';
 @Component({
   selector: 'app-panel-especialista',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, EncabezadoInternoComponent],
   templateUrl: './panel-especialista.component.html',
   styleUrls: ['./panel-especialista.component.css']
 })
