@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --bg-page: #f6f7fb;
+  --bg-page: #f4f7fc;
   --bg-card: #ffffff;
   --border-soft: #e5e7f0;
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #94a3b8;
-  --brand: #4f46e5;
-  --brand-strong: #4338ca;
-  --brand-soft: #eef2ff;
+  --brand: #1a45a3;
+  --brand-strong: #173a85;
+  --brand-soft: #eef4ff;
 }
 
 html {
@@ -19,7 +19,7 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
@@ -27,8 +27,8 @@ body {
 }
 
 ::selection {
-  background: #c7d2fe;
-  color: #1e1b4b;
+  background: #bcd2ff;
+  color: #142f66;
 }
 
 :focus-visible {
@@ -54,7 +54,7 @@ body {
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
     @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 hover:shadow-lift active:scale-[0.98];
@@ -81,7 +81,13 @@ body {
     @apply text-xs font-bold uppercase tracking-widest text-brand-600;
   }
   .section-title {
-    @apply text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl;
+    @apply text-3xl font-semibold tracking-tight text-brand-700 md:text-4xl;
+  }
+  .section-watermark {
+    @apply pointer-events-none absolute -top-6 left-0 select-none text-6xl font-extrabold text-brand-100/60 md:text-8xl;
+  }
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200;
   }
 }
 
