@@ -32,7 +32,8 @@ export class HomeComponent implements OnInit {
   private router               = inject(Router);
   private http                 = inject(HttpClient);
 
-  estadoFlujo        = signal<'QUIZ' | 'AUTH' | 'RESULTADOS'>('QUIZ');
+  anioActual = new Date().getFullYear();
+  estadoFlujo       = signal<'QUIZ' | 'AUTH' | 'RESULTADOS'>('QUIZ');
   modoReevaluacion   = signal<boolean>(false);
   mostrarModal       = signal<boolean>(false);
   mostrarModalLogin  = signal<boolean>(false);

@@ -1,29 +1,24 @@
-<nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
-  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+<nav class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
 
-    <div class="flex items-center gap-3">
-      <div class="w-7 h-7 bg-blue-700 rounded flex items-center justify-center font-bold text-white text-sm shadow-sm">M</div>
-      <span class="text-base font-bold tracking-tight text-slate-900 uppercase italic">
-        Mind<span class="text-blue-700">shift</span>
-      </span>
-    </div>
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-extrabold text-white shadow-lift">M</span>
+      <span class="text-lg font-extrabold tracking-tight text-slate-900">Mind<span class="text-brand-600">shift</span></span>
+    </a>
 
-    <div class="hidden md:flex items-center gap-10 text-[11px] font-bold text-slate-600 uppercase tracking-widest">
-      <a href="#pilares" class="hover:text-blue-700 transition-colors">Modelos</a>
-      <a href="#test-section" class="hover:text-blue-700 transition-colors">Evaluación</a>
-      <a href="#dashboard-section" class="hover:text-blue-700 transition-colors">Especialistas</a>
+    <div class="hidden items-center gap-1 md:flex">
+      <a href="#pilares" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Bienestar</a>
+      <a href="#test-section" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Evaluación</a>
+      <a href="#dashboard-section" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Especialistas</a>
     </div>
 
     @if (usuarioLogueado()) {
-      <div class="flex items-center gap-3">
-
+      <div class="flex items-center gap-2">
         <a [routerLink]="usuarioLogueado()?.rol === 'especialista' ? '/dashboard-especialista' : '/user-profile'"
-           class="border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-700 px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-sm flex items-center gap-2 cursor-pointer select-none">
-
-          <span class="w-5 h-5 rounded-full bg-blue-700 text-white text-[10px] font-black flex items-center justify-center shadow-xs">
+           class="flex items-center gap-2.5 rounded-full border border-slate-200 bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-brand-300 hover:text-brand-700">
+          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
             {{ usuarioLogueado()?.nombres?.charAt(0) | uppercase }}
           </span>
-
           <span>
             @if (usuarioLogueado()?.rol === 'especialista') {
               Dr(a). {{ usuarioLogueado()?.nombres }}
@@ -33,67 +28,73 @@
           </span>
         </a>
 
-        <button type="button" (click)="cerrarSesionDesdeNavbar()"
-                class="border border-slate-200 bg-slate-100 hover:bg-red-50 hover:border-red-200 hover:text-red-600 text-slate-500 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer select-none">
+        <button type="button" (click)="cerrarSesionDesdeNavbar()" class="btn-ghost !px-4 !py-2 hover:!bg-red-50 hover:!text-red-600">
           Salir
         </button>
       </div>
     } @else {
-      <button type="button" (click)="abrirLogin()"
-              class="border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 px-5 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all shadow-sm cursor-pointer select-none">
-        Iniciar Sesión
+      <button type="button" (click)="abrirLogin()" class="btn-primary !px-5 !py-2.5">
+        Iniciar sesión
       </button>
     }
 
   </div>
 </nav>
 
-<header class="relative pt-52 pb-32 overflow-hidden text-center px-4 bg-slate-50/40 border-b border-slate-100">
-  <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a06_1px,transparent_1px),linear-gradient(to_bottom,#0f172a06_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none z-0"></div>
+<header class="relative overflow-hidden px-5 pb-28 pt-40 text-center">
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,#e0e7ff_0%,transparent_70%)]"></div>
+  <div class="pointer-events-none absolute left-1/2 top-24 -z-10 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-brand-300/30 blur-[110px]"></div>
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#4f46e50d_1px,transparent_1px),linear-gradient(to_bottom,#4f46e50d_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"></div>
 
-  <div class="absolute top-12 left-12 w-24 h-24 border-t-2 border-l-2 border-slate-200/60 rounded-tl-2xl hidden lg:block pointer-events-none"></div>
-  <div class="absolute top-12 right-12 w-24 h-24 border-t-2 border-r-2 border-slate-200/60 rounded-tr-2xl hidden lg:block pointer-events-none"></div>
+  <div class="mx-auto max-w-4xl animate-fade-up space-y-7">
+    <span class="badge border-brand-200 bg-white/80 text-brand-700 shadow-sm backdrop-blur">
+      <span class="h-2 w-2 animate-pulse rounded-full bg-brand-500"></span>
+      Bienestar y rendimiento universitario
+    </span>
 
-  <div class="absolute -top-20 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-blue-400/10 to-cyan-400/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
-  <div class="absolute -bottom-20 right-1/4 w-[500px] h-[500px] bg-gradient-to-br from-indigo-500/10 to-slate-400/5 blur-[120px] rounded-full pointer-events-none z-0"></div>
-
-  <div class="max-w-4xl mx-auto relative z-10 space-y-6">
-    <div class="inline-flex items-center gap-3 px-4 py-1.5 bg-blue-50 border border-blue-200/70 text-blue-800 text-xs font-black uppercase tracking-[0.25em] rounded-full">
-      <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-      Bienestar y Rendimiento Personal
-    </div>
-
-    <h1 class="text-4xl md:text-7xl font-black tracking-tight leading-none uppercase italic text-slate-900">
-      Equilibrio Mental, <br>
-      <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600">Éxito Absoluto.</span>
+    <h1 class="text-5xl font-extrabold leading-[1.05] tracking-tight text-slate-900 md:text-7xl">
+      Cuida tu mente,<br>
+      <span class="bg-gradient-to-r from-brand-600 via-brand-500 to-cyan-500 bg-clip-text text-transparent">impulsa tu futuro.</span>
     </h1>
 
-    <p class="text-base md:text-lg text-slate-600 font-medium max-w-2xl mx-auto leading-relaxed">
-      Monitorea tus patrones de pensamiento, mitiga el estrés de la carga diaria y adopta micro-hábitos validados clínicamente para potenciar tu desarrollo personal.
+    <p class="mx-auto max-w-2xl text-base leading-relaxed text-slate-600 md:text-lg">
+      Identifica tus patrones de pensamiento, entiende tu nivel de carga mental y conecta con especialistas que te acompañan en cada etapa.
     </p>
 
-    <div class="flex justify-center pt-4">
-      <button onclick="document.getElementById('test-section').scrollIntoView({behavior:'smooth'})"
-              class="px-10 py-4 bg-slate-950 hover:bg-blue-700 text-white font-black rounded-2xl shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all text-xs uppercase tracking-widest relative overflow-hidden group/btn cursor-pointer">
-        Comenzar Escaneo Cognitivo →
-      </button>
+    <div class="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
+      <a href="#test-section" class="btn-primary !px-8 !py-4 !text-base">Comenzar evaluación</a>
+      <a href="#dashboard-section" class="btn-secondary !px-8 !py-4 !text-base">Ver especialistas</a>
     </div>
+
+    <dl class="mx-auto grid max-w-2xl grid-cols-3 gap-4 pt-10">
+      <div class="rounded-2xl border border-slate-200/70 bg-white/70 px-4 py-4 backdrop-blur">
+        <dt class="text-xs font-medium text-slate-500">Evaluación</dt>
+        <dd class="mt-1 text-lg font-extrabold text-slate-900">5 minutos</dd>
+      </div>
+      <div class="rounded-2xl border border-slate-200/70 bg-white/70 px-4 py-4 backdrop-blur">
+        <dt class="text-xs font-medium text-slate-500">Resultado</dt>
+        <dd class="mt-1 text-lg font-extrabold text-slate-900">Inmediato</dd>
+      </div>
+      <div class="rounded-2xl border border-slate-200/70 bg-white/70 px-4 py-4 backdrop-blur">
+        <dt class="text-xs font-medium text-slate-500">Privacidad</dt>
+        <dd class="mt-1 text-lg font-extrabold text-slate-900">Protegida</dd>
+      </div>
+    </dl>
   </div>
 </header>
 
-<section id="pilares" class="py-16 bg-slate-100/60 border-y border-slate-200">
-  <div class="max-w-4xl mx-auto px-6">
+<section id="pilares" class="scroll-mt-20 px-5 py-16">
+  <div class="mx-auto max-w-5xl">
     <app-sugerencia></app-sugerencia>
   </div>
 </section>
 
-<section id="test-section" class="py-20 px-4 max-w-4xl mx-auto">
-  <div class="text-center mb-10 space-y-2">
-    <h2 class="text-3xl font-extrabold text-slate-900 uppercase italic tracking-tight">
-      Evaluación Situacional
-    </h2>
-    <p class="text-slate-500 text-sm font-medium">
-      Detecta distorsiones cognitivas comunes como el catastrofismo o el pensamiento polarizado.
+<section id="test-section" class="mx-auto max-w-4xl scroll-mt-20 px-5 py-20">
+  <div class="mb-10 space-y-3 text-center">
+    <span class="section-eyebrow">Autoevaluación</span>
+    <h2 class="section-title">Evaluación situacional</h2>
+    <p class="mx-auto max-w-xl text-sm text-slate-500">
+      Detecta distorsiones cognitivas frecuentes como el catastrofismo o el pensamiento polarizado.
     </p>
   </div>
 
@@ -102,38 +103,35 @@
     <app-cuestionario (usuarioRegistrado)="onUsuarioActualizado($any($event))"></app-cuestionario>
 
     @if (modoReevaluacion()) {
-      <div class="text-center pt-4">
-        <button (click)="cancelarReevaluacion()"
-                class="text-xs font-bold text-slate-400 hover:text-red-600 uppercase tracking-wider transition-colors cursor-pointer">
-          ✕ Cancelar y ver mi registro actual
+      <div class="pt-5 text-center">
+        <button (click)="cancelarReevaluacion()" class="text-sm font-semibold text-slate-400 transition hover:text-red-600">
+          Cancelar y ver mi registro actual
         </button>
       </div>
     }
 
   } @else if (usuarioLogueado()?.rol === 'especialista') {
 
-    <div class="w-full max-w-2xl mx-auto bg-white border border-slate-200 rounded-2xl p-8 md:p-10 text-center shadow-md space-y-4">
-      <div class="w-14 h-14 bg-blue-50 border border-blue-200 text-blue-700 rounded-2xl flex items-center justify-center mx-auto shadow-sm text-2xl">
-        🩺
+    <div class="card mx-auto max-w-2xl space-y-5 p-8 text-center md:p-10">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+        </svg>
       </div>
-      <div class="space-y-1">
-        <h3 class="font-black text-slate-900 text-xl uppercase italic">Consola de Especialista USIL</h3>
-        <p class="text-slate-600 text-xs max-w-md mx-auto leading-relaxed font-medium">
-          Estimado(a) <span class="text-blue-700 font-bold">Dr(a). {{ usuarioLogueado()?.nombres }}</span>, has ingresado con credenciales clínicas corporativas. Su disponibilidad y calendario de citas están activos.
+      <div class="space-y-2">
+        <h3 class="text-xl font-extrabold text-slate-900">Consola del especialista</h3>
+        <p class="mx-auto max-w-md text-sm leading-relaxed text-slate-600">
+          Bienvenido(a), <span class="font-bold text-brand-700">Dr(a). {{ usuarioLogueado()?.nombres }}</span>. Tu disponibilidad y tus citas están activas.
         </p>
       </div>
-      <div class="pt-2">
-        <a routerLink="/dashboard-especialista" class="inline-block px-8 py-3 bg-slate-900 hover:bg-blue-700 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all shadow-md">
-          Gestionar Mis Citas Médicas →
-        </a>
-      </div>
+      <a routerLink="/dashboard-especialista" class="btn-primary">Gestionar mis citas</a>
     </div>
 
   } @else {
 
-    <div class="w-full max-w-2xl mx-auto bg-white border border-slate-200 rounded-2xl p-8 md:p-10 text-center shadow-md space-y-6">
-      <div class="w-14 h-14 bg-blue-50 border border-blue-200 text-blue-700 rounded-2xl flex items-center justify-center mx-auto shadow-sm">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="card mx-auto max-w-2xl space-y-6 p-8 text-center md:p-10">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
         </svg>
       </div>
@@ -141,56 +139,56 @@
       @if (perfilReciente()?.nivelCargaMental) {
         <div class="flex justify-center">
           <span [class]="
-            perfilReciente()?.nivelCargaMental === 'CRITICO'  ? 'bg-red-50 border-red-200 text-red-700'   :
-            perfilReciente()?.nivelCargaMental === 'MODERADO' ? 'bg-amber-50 border-amber-200 text-amber-700' :
-                                                                'bg-green-50 border-green-200 text-green-700'
-          " class="border text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full">
+            perfilReciente()?.nivelCargaMental === 'CRITICO'  ? 'border-red-200 bg-red-50 text-red-700'     :
+            perfilReciente()?.nivelCargaMental === 'MODERADO' ? 'border-amber-200 bg-amber-50 text-amber-700' :
+                                                                'border-emerald-200 bg-emerald-50 text-emerald-700'
+          " class="badge">
             Nivel {{ perfilReciente()?.nivelCargaMental }}
           </span>
         </div>
       }
 
       <div class="space-y-2">
-        <h3 class="font-black text-slate-900 text-2xl uppercase italic">¡Protocolo de Análisis Activo!</h3>
-        <p class="text-slate-600 text-sm max-w-md mx-auto leading-relaxed font-medium">
-          Hola <span class="text-blue-700 font-bold">{{ usuarioLogueado()?.nombres }}</span>, tus métricas operacionales están listas de forma segura.
+        <h3 class="text-2xl font-extrabold text-slate-900">Tu evaluación está lista</h3>
+        <p class="mx-auto max-w-md text-sm leading-relaxed text-slate-600">
+          Hola <span class="font-bold text-brand-700">{{ usuarioLogueado()?.nombres }}</span>, tus resultados están guardados de forma segura.
         </p>
       </div>
 
-      <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
-        <a routerLink="/user-profile" class="px-6 py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl shadow-md transition-all text-xs uppercase tracking-wider w-full sm:w-auto text-center">
-          Ingresar a mi Panel →
-        </a>
-        <button (click)="activarReevaluacion()" class="px-6 py-3.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-xl shadow-sm transition-all text-xs uppercase tracking-wider w-full sm:w-auto cursor-pointer">
-          🔄 Nueva Evaluación
-        </button>
+      <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a routerLink="/user-profile" class="btn-primary w-full sm:w-auto">Ir a mi panel</a>
+        <button (click)="activarReevaluacion()" class="btn-secondary w-full sm:w-auto">Nueva evaluación</button>
       </div>
     </div>
   }
 </section>
 
-<section id="dashboard-section" class="py-16 bg-slate-100/60 border-t border-slate-200 w-full overflow-hidden">
-  <div class="max-w-6xl mx-auto px-6 mb-10 text-center space-y-2">
-    <span class="text-[10px] font-black text-blue-700 uppercase tracking-widest block">Canal de Asignación Prioritaria</span>
-    <h2 class="text-2xl font-black text-slate-900 uppercase italic tracking-tight">
+<section id="dashboard-section" class="w-full scroll-mt-20 overflow-hidden border-t border-slate-200 bg-white py-20">
+  <div class="mx-auto mb-10 max-w-6xl space-y-3 px-5 text-center">
+    <span class="section-eyebrow">Red de especialistas</span>
+    <h2 class="section-title">
       @if (usuarioLogueado() && usuarioLogueado()?.rol === 'usuario' && perfilReciente()?.nivelCargaMental) {
-        Especialistas Sugeridos — Nivel
+        Especialistas sugeridos · nivel
         <span [class]="
-          perfilReciente()?.nivelCargaMental === 'CRITICO'  ? 'text-red-600'   :
-          perfilReciente()?.nivelCargaMental === 'MODERADO' ? 'text-amber-600' :
-                                                              'text-green-600'
+          perfilReciente()?.nivelCargaMental === 'CRITICO'  ? 'text-red-600'     :
+          perfilReciente()?.nivelCargaMental === 'MODERADO' ? 'text-amber-600'   :
+                                                              'text-emerald-600'
         ">{{ perfilReciente()?.nivelCargaMental }}</span>
       } @else {
-        Métricas de Control y Staff Clínico
+        Profesionales que te acompañan
       }
     </h2>
-    <p class="text-slate-500 text-xs font-medium">Sincronización de especialistas según tu screening de vulnerabilidad cognitiva.</p>
+    <p class="text-sm text-slate-500">Encuentra al especialista adecuado según tu nivel de carga mental.</p>
   </div>
 
   <div class="w-full">
     <app-panel></app-panel>
   </div>
 </section>
+
+<footer class="border-t border-slate-200 bg-slate-50 py-8 text-center text-xs text-slate-500">
+  © {{ anioActual }} Mindshift. Cuidando la salud mental universitaria.
+</footer>
 
 @if (mostrarModal()) {
   <app-diagnostico-modal [usuario]="perfilReciente()" (cerrar)="cerrPopupDiagnostico()"></app-diagnostico-modal>
