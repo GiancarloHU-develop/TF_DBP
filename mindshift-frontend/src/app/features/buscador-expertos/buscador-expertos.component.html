@@ -1,1 +1,78 @@
-<p>buscador-expertos works!</p>
+<div class="min-h-screen">
+  <header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <a routerLink="/" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-extrabold text-white">M</span>
+        <span class="text-lg font-extrabold tracking-tight text-slate-900">Mind<span class="text-brand-600">shift</span></span>
+      </a>
+      <a routerLink="/" class="btn-ghost !py-2">Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 py-12">
+    <div class="mb-8 space-y-2">
+      <span class="section-eyebrow">Directorio</span>
+      <h1 class="section-title">Encuentra a tu especialista</h1>
+      <p class="text-sm text-slate-500">Busca por nombre o filtra por especialidad.</p>
+    </div>
+
+    <div class="card mb-8 grid gap-4 p-5 md:grid-cols-[1fr_260px_auto]">
+      <div>
+        <label class="label" for="texto">Buscar</label>
+        <input id="texto" class="input" type="search" placeholder="Nombre o especialidad"
+               [ngModel]="texto()" (ngModelChange)="texto.set($event)">
+      </div>
+      <div>
+        <label class="label" for="especialidad">Especialidad</label>
+        <select id="especialidad" class="input" [ngModel]="especialidad()" (ngModelChange)="especialidad.set($event)">
+          <option value="">Todas</option>
+          @for (item of especialidades(); track item) {
+            <option [value]="item">{{ item }}</option>
+          }
+        </select>
+      </div>
+      <div class="flex items-end">
+        <button type="button" class="btn-secondary w-full" (click)="limpiarFiltros()">Limpiar</button>
+      </div>
+    </div>
+
+    @if (cargando()) {
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @for (n of [1, 2, 3]; track n) {
+          <div class="card h-72 animate-pulse bg-slate-100"></div>
+        }
+      </div>
+    } @else if (error()) {
+      <div class="card p-10 text-center text-sm text-slate-500">
+        No pudimos cargar los especialistas. Verifica que el servidor esté activo e inténtalo de nuevo.
+      </div>
+    } @else if (filtrados().length === 0) {
+      <div class="card p-10 text-center text-sm text-slate-500">
+        No hay especialistas que coincidan con tu búsqueda.
+      </div>
+    } @else {
+      <p class="mb-4 text-sm font-medium text-slate-500">{{ filtrados().length }} especialista(s) encontrado(s)</p>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @for (medico of filtrados(); track medico.id) {
+          <article class="card group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+            <div class="flex items-center gap-4 p-5">
+              <img [src]="medico.avatar_icono || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'"
+                   alt="Foto del especialista"
+                   class="h-16 w-16 rounded-full border-2 border-white object-cover shadow-soft">
+              <div class="min-w-0">
+                <h2 class="truncate text-base font-bold text-slate-900">Dr(a). {{ medico.nombreProfesional }} {{ medico.apellidoProfesional }}</h2>
+                <span class="badge mt-1 border-brand-100 bg-brand-50 text-brand-700">{{ medico.especialidad }}</span>
+              </div>
+            </div>
+            <p class="line-clamp-3 flex-grow px-5 text-sm leading-relaxed text-slate-500">
+              {{ medico.descripcion_trayectoria || 'Sin descripción disponible por el momento.' }}
+            </p>
+            <div class="p-5">
+              <a [routerLink]="['/perfil-especialista', medico.id]" class="btn-primary w-full !py-2.5">Ver perfil</a>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </main>
+</div>

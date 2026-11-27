@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
 import { BuscadorExpertosComponent } from './buscador-expertos.component';
 
 describe('BuscadorExpertosComponent', () => {
@@ -8,7 +10,8 @@ describe('BuscadorExpertosComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BuscadorExpertosComponent]
+      imports: [BuscadorExpertosComponent],
+      providers: [provideHttpClient(), provideRouter([])]
     })
     .compileComponents();
 
