@@ -33,6 +33,12 @@ export class HomeComponent implements OnInit {
   private http                 = inject(HttpClient);
 
   anioActual = new Date().getFullYear();
+  menuAbierto = signal<boolean>(false);
+  contacto = {
+    horario: 'Lun - Vie 08:00 - 20:00',
+    telefono: '+51 000 000 000',
+    correo: 'contacto@mindshift.pe'
+  };
   estadoFlujo       = signal<'QUIZ' | 'AUTH' | 'RESULTADOS'>('QUIZ');
   modoReevaluacion   = signal<boolean>(false);
   mostrarModal       = signal<boolean>(false);
