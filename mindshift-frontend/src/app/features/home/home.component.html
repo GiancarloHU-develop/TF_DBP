@@ -81,23 +81,60 @@
       </div>
     </div>
 
-    <div class="relative mx-auto hidden h-[420px] w-full max-w-md animate-fade-in lg:block">
-      <div class="absolute inset-6 rounded-[2.5rem] border border-white/20 bg-white/10 backdrop-blur-sm"></div>
-      <div class="absolute left-0 top-10 w-64 rounded-2xl bg-white p-5 text-slate-800 shadow-2xl">
+    <div class="relative mx-auto hidden h-[480px] w-full max-w-lg animate-fade-in lg:block">
+      <svg class="absolute inset-0 h-full w-full" viewBox="0 0 420 480" fill="none" aria-hidden="true">
+        <circle cx="210" cy="250" r="190" fill="#fff" fill-opacity="0.06"/>
+        <circle cx="210" cy="250" r="140" fill="#fff" fill-opacity="0.07"/>
+        <circle cx="210" cy="250" r="190" stroke="#fff" stroke-opacity="0.18" stroke-dasharray="3 9" stroke-linecap="round"/>
+        <path d="M0 430h95l16-46 28 92 18-46h253" stroke="#2bb3b1" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#2bb3b1" fill-opacity="0.85"><path d="M62 96h8v-8h8v8h8v8h-8v8h-8v-8h-8z"/><path d="M352 60h6v-6h6v6h6v6h-6v6h-6v-6h-6z"/></g>
+        <g fill="#fff" fill-opacity="0.5"><path d="M30 300h6v-6h6v6h6v6h-6v6h-6v-6h-6z"/><path d="M380 330h6v-6h6v6h6v6h-6v6h-6v-6h-6z"/></g>
+        <circle cx="48" cy="200" r="6" fill="#fff" fill-opacity="0.35"/>
+        <circle cx="372" cy="210" r="4" fill="#2bb3b1"/>
+        <circle cx="100" cy="40" r="3" fill="#fff" fill-opacity="0.5"/>
+        <circle cx="330" cy="400" r="22" stroke="#fff" stroke-opacity="0.3" stroke-width="2"/>
+        <circle cx="86" cy="390" r="10" stroke="#2bb3b1" stroke-width="2"/>
+
+        <path d="M92 480c0-92 38-132 118-138s118 46 118 138z" fill="#fff"/>
+        <path d="M150 352l60 78-14 50h-78c2-58 12-100 32-128z" fill="#e8eef7"/>
+        <path d="M270 352l-60 78 14 50h78c-2-58-12-100-32-128z" fill="#e8eef7"/>
+        <path d="M168 346l42 64 42-64q-42 20-84 0z" fill="#2bb3b1"/>
+        <path d="M150 352l60 78M270 352l-60 78" stroke="#c7d3e6" stroke-width="2" stroke-linecap="round"/>
+
+        <path d="M194 292h32v40q-16 14-32 0z" fill="#e3b08f"/>
+        <path d="M194 318q16 12 32 0v14q-16 14-32 0z" fill="#d49e7c"/>
+        <circle cx="163" cy="258" r="9" fill="#e9bc9c"/>
+        <circle cx="257" cy="258" r="9" fill="#e9bc9c"/>
+        <ellipse cx="210" cy="252" rx="48" ry="58" fill="#f1c9aa"/>
+        <path d="M160 248c-6-52 26-76 54-76 34 0 54 28 46 76-8-30-24-42-48-42-26 0-42 14-52 42z" fill="#2a2018"/>
+        <path d="M176 238q10-6 20-2M224 236q10-4 20 2" stroke="#2a2018" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="188" cy="250" r="4" fill="#2a2018"/>
+        <circle cx="232" cy="250" r="4" fill="#2a2018"/>
+        <path d="M210 252v14q-5 3-9 1" stroke="#cf9573" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M193 276q17 15 34 0" stroke="#a4553f" stroke-width="3" stroke-linecap="round"/>
+
+        <path d="M176 330c-14 40-8 78 24 90M244 330c14 40 8 78-24 90" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="210" cy="428" r="12" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+
+        <rect x="262" y="384" width="42" height="26" rx="4" fill="#fff" stroke="#c7d3e6" stroke-width="1.5"/>
+        <path d="M279 390h6v5h5v5h-5v5h-6v-5h-5v-5h5z" fill="#13315c" transform="translate(-1 -3)"/>
+      </svg>
+
+      <div class="absolute left-0 top-14 w-60 rounded-xl bg-white p-5 text-slate-800 shadow-2xl">
         <p class="text-xs font-semibold text-slate-400">Nivel de bienestar</p>
-        <p class="mt-1 text-3xl font-bold text-brand-700">Bajo riesgo</p>
+        <p class="mt-1 font-serif text-2xl font-semibold text-brand-800">Bajo riesgo</p>
         <div class="mt-4 h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-2 w-3/4 rounded-full bg-gradient-to-r from-brand-500 to-teal-400"></div></div>
       </div>
-      <div class="absolute bottom-12 right-0 w-60 rounded-2xl bg-white p-5 text-slate-800 shadow-2xl">
+      <div class="absolute bottom-16 right-0 w-56 rounded-xl bg-white p-4 text-slate-800 shadow-2xl">
         <div class="flex items-center gap-3">
-          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           </span>
           <div><p class="text-sm font-bold">Cita confirmada</p><p class="text-xs text-slate-400">Con tu especialista</p></div>
         </div>
       </div>
-      <div class="absolute right-10 top-0 flex h-20 w-20 items-center justify-center rounded-full bg-teal-500/90 shadow-xl">
-        <svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      <div class="absolute right-2 top-24 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-brand-800 shadow-xl">
+        <span class="h-2 w-2 rounded-full bg-teal-500"></span> Atención confidencial
       </div>
     </div>
   </div>
