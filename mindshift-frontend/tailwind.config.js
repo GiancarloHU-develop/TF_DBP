@@ -4,20 +4,25 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Poppins', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
       },
       colors: {
         brand: {
-          50: '#eef4ff',
-          100: '#dbe7ff',
-          200: '#bcd2ff',
-          300: '#8eb4ff',
-          400: '#5b8ef0',
-          500: '#2f6bdc',
-          600: '#1f55c4',
-          700: '#1a45a3',
-          800: '#173a85',
-          900: '#142f66',
+          50: '#f1f5fa',
+          100: '#dfe8f3',
+          200: '#c0d0e4',
+          300: '#94afd1',
+          400: '#5f87b8',
+          500: '#3a64a0',
+          600: '#284f86',
+          700: '#1b3d70',
+          800: '#13315c',
+          900: '#0c2243',
+        },
+        teal: {
+          400: '#2bb3b1',
+          500: '#1f9c9a',
         },
       },
       boxShadow: {

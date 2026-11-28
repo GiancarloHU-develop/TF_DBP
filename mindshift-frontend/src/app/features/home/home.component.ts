@@ -5,6 +5,7 @@ import { Router, RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { PerfilUsuario } from '../../core/models/perfil-usuario.models';
 import { EspecialistaService } from '../especialista/registro-especialista/especialista.service';
+import { LogoComponent } from '../../shared/logo/logo.component';
 
 import { CuestionarioComponent } from '../cuestionario/cuestionario.component';
 import { AppSugerenciaComponent } from './components/sugerencia/sugerencia.component';
@@ -16,6 +17,7 @@ import { LoginComponent } from '../login/login.component';
   selector: 'app-home',
   standalone: true,
   imports: [
+    LogoComponent,
     CommonModule,
     RouterModule,
     CuestionarioComponent,

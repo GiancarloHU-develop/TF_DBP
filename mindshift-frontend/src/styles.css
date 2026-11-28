@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --bg-page: #f4f7fc;
+  --bg-page: #f6f8fb;
   --bg-card: #ffffff;
   --border-soft: #e5e7f0;
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #94a3b8;
-  --brand: #1a45a3;
-  --brand-strong: #173a85;
-  --brand-soft: #eef4ff;
+  --brand: #1b3d70;
+  --brand-strong: #13315c;
+  --brand-soft: #f1f5fa;
 }
 
 html {
@@ -19,16 +19,21 @@ html {
 }
 
 body {
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
 ::selection {
-  background: #bcd2ff;
-  color: #142f66;
+  background: #c0d0e4;
+  color: #0c2243;
 }
 
 :focus-visible {
@@ -54,10 +59,10 @@ body {
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-all duration-200 cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 hover:shadow-lift active:scale-[0.98];
+    @apply btn bg-brand-800 text-white shadow-sm hover:bg-brand-900 hover:shadow-lift active:scale-[0.98];
   }
   .btn-secondary {
     @apply btn border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98];
@@ -66,10 +71,10 @@ body {
     @apply btn text-slate-600 hover:bg-slate-100;
   }
   .card {
-    @apply rounded-3xl border border-slate-200/80 bg-white shadow-soft;
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft;
   }
   .input {
-    @apply w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100;
+    @apply w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100;
   }
   .label {
     @apply mb-1.5 block text-xs font-semibold text-slate-600;
@@ -78,16 +83,16 @@ body {
     @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold;
   }
   .section-eyebrow {
-    @apply text-xs font-bold uppercase tracking-widest text-brand-600;
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-teal-500;
   }
   .section-title {
-    @apply text-3xl font-semibold tracking-tight text-brand-700 md:text-4xl;
+    @apply font-serif text-3xl font-semibold tracking-tight text-brand-900 md:text-4xl;
   }
   .section-watermark {
-    @apply pointer-events-none absolute -top-6 left-0 select-none text-6xl font-extrabold text-brand-100/60 md:text-8xl;
+    @apply pointer-events-none absolute -top-6 left-0 select-none font-serif text-6xl font-bold text-brand-100/60 md:text-8xl;
   }
   .btn-pill {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-200;
   }
 }
 
