@@ -2,7 +2,7 @@
   [subtitulo]="'Autenticado como ' + (medico()?.generoUsuario === 'Femenino' ? 'Dra. ' : 'Dr. ') + (medico()?.nombres || medico()?.nombreProfesional || '')">
 </app-encabezado-interno>
 
-<div class="mx-auto -mt-12 max-w-7xl space-y-8 px-6 pb-20">
+<div class="relative z-10 mx-auto -mt-12 max-w-7xl space-y-8 px-6 pb-20">
 
   <div class="flex justify-end">
     <button (click)="cerrarSesion()" class="btn-pill bg-white text-slate-700 shadow-soft hover:bg-red-50 hover:text-red-600">Cerrar sesión</button>
